@@ -2,10 +2,10 @@
 
 A single-page calculator app with two tools:
 
-- **Aggregate**: gravel, crushed stone, road base, sand, topsoil, mulch and more. Volume (yd³ / m³ / ft³), weight (tons / tonnes), bags, truckloads and cost. Shapes: rectangle, circle, ring border, triangle, known area. Compaction and waste allowances.
-- **Concrete**: slab, footing, wall, round column, stairs, post holes, curb & gutter. Premix bag counts for every common size, ready-mix trucks, bag vs. ready-mix cost, mix-it-yourself quantities (cement / sand / gravel / water) and a rebar grid for slabs.
+- **Aggregate**: rectangle or circle. Gives cubic yards (or m³) and tons, with the material picked in the green results box.
+- **Concrete**: slab, footing, wall, round column, stairs, post holes, curb & gutter. Gives cubic yards (or m³) and premix bags, with the bag size picked in the green results box.
 
-All measurements are entered in **feet** (default) or **meters**. Feet give results in cubic yards; meters give cubic meters. Press **Calculate** to show the results in a green box, with every equation written out step by step. Estimates can be copied as text or saved on the device.
+Length and width are entered in **feet** (default) or **meters**. Depth and thickness are always in **inches**. Press **Calculate** to show the results in a green box, with every equation written out step by step. Estimates can be copied as text or saved on the device.
 
 ## Run it
 
