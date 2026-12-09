@@ -9,31 +9,34 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
-/* Layout: phone-first tool. Home = two big material tiles. Calculator = input cards (left) + dark "readout" panel (right, sticky; bottom bar on phones). */
+/* Layout: phone-first tool. Home = two big buttons. Calculator = input cards (left) + big green results box (right, sticky; below inputs on phones). */
 :root{
   --bg:#ECEAE5; --surface:#FBFAF7; --sunk:#E4E1DA; --ink:#1E1C19; --muted:#686359; --line:#D3CEC4;
-  --agg:#A85A0C; --agg-soft:#F1DFC6; --agg-hi:#F2A456;
-  --con:#2C5B7D; --con-soft:#D6E3EE; --con-hi:#9CC8EA;
-  --panel:#24221E; --panel-ink:#F4F1EA; --panel-muted:#ABA598; --panel-line:#3B3832;
-  --ok:#2E7A4A; --warn:#9A5600; --err:#B3261E; --on-accent:#FFFFFF;
-  --accent:var(--agg); --accent-soft:var(--agg-soft); --accent-hi:var(--agg-hi);
+  --agg:#A85A0C; --agg-soft:#F1DFC6;
+  --con:#2C5B7D; --con-soft:#D6E3EE;
+  --go:#17803F; --go-hover:#126B34; --on-go:#FFFFFF;
+  --panel:#17803F; --panel-deep:#0F6A32; --panel-ink:#FFFFFF; --panel-muted:#D3F0DD; --panel-line:#46A06A;
+  --err:#B3261E; --on-accent:#FFFFFF;
+  --accent:var(--agg); --accent-soft:var(--agg-soft);
   --f-display:'Barlow Condensed','Arial Narrow',Arial,sans-serif;
   --f-body:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;
   --f-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#141311; --surface:#1D1C19; --sunk:#171614; --ink:#EEEAE3; --muted:#A29D92; --line:#35322D;
-  --agg:#E89A4C; --agg-soft:#3A2915; --agg-hi:#F2A456;
-  --con:#86B6DA; --con-soft:#1A2B39; --con-hi:#9CC8EA;
-  --panel:#2A2824; --panel-ink:#F3EFE8; --panel-muted:#ABA598; --panel-line:#423E37;
-  --ok:#6CC490; --warn:#E3A35A; --err:#F08A80; --on-accent:#141311; color-scheme:dark}}
+  --agg:#E89A4C; --agg-soft:#3A2915;
+  --con:#86B6DA; --con-soft:#1A2B39;
+  --go:#1E8C47; --go-hover:#23A053; --on-go:#FFFFFF;
+  --panel:#156B36; --panel-deep:#0F5229; --panel-ink:#FFFFFF; --panel-muted:#C4E8CF; --panel-line:#2F8A52;
+  --err:#F08A80; --on-accent:#141311; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#141311; --surface:#1D1C19; --sunk:#171614; --ink:#EEEAE3; --muted:#A29D92; --line:#35322D;
-  --agg:#E89A4C; --agg-soft:#3A2915; --agg-hi:#F2A456;
-  --con:#86B6DA; --con-soft:#1A2B39; --con-hi:#9CC8EA;
-  --panel:#2A2824; --panel-ink:#F3EFE8; --panel-muted:#ABA598; --panel-line:#423E37;
-  --ok:#6CC490; --warn:#E3A35A; --err:#F08A80; --on-accent:#141311; color-scheme:dark}
-.mode-con{--accent:var(--con); --accent-soft:var(--con-soft); --accent-hi:var(--con-hi)}
+  --agg:#E89A4C; --agg-soft:#3A2915;
+  --con:#86B6DA; --con-soft:#1A2B39;
+  --go:#1E8C47; --go-hover:#23A053; --on-go:#FFFFFF;
+  --panel:#156B36; --panel-deep:#0F5229; --panel-ink:#FFFFFF; --panel-muted:#C4E8CF; --panel-line:#2F8A52;
+  --err:#F08A80; --on-accent:#141311; color-scheme:dark}
+.mode-con{--accent:var(--con); --accent-soft:var(--con-soft)}
 
 *{box-sizing:border-box}
 body{background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.45; -webkit-font-smoothing:antialiased}
@@ -48,7 +51,7 @@ h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0; letter-spaci
 
 /* segmented unit toggle */
 .seg{display:inline-flex; background:var(--sunk); border:1px solid var(--line); border-radius:999px; padding:3px; gap:2px}
-.seg button{border:0; background:transparent; padding:6px 12px; border-radius:999px; font-weight:600; font-size:14px; color:var(--muted)}
+.seg button{border:0; background:transparent; padding:7px 14px; border-radius:999px; font-weight:700; font-size:14px; color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--surface); color:var(--ink); box-shadow:0 1px 2px rgb(0 0 0 / .15)}
 
 /* ---------- HOME ---------- */
@@ -56,14 +59,14 @@ h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0; letter-spaci
 .brand{display:flex; align-items:center; gap:10px; font:700 15px var(--f-display); letter-spacing:.12em; text-transform:uppercase}
 .brand-mark{width:28px; height:28px; border-radius:7px; background:var(--ink); display:grid; place-items:center}
 .brand-mark svg{width:18px; height:18px}
-.home-hero{padding-block:28px 20px; max-width:40rem}
-.home-hero h1{font-size:clamp(44px,9vw,84px); line-height:.9; font-weight:800; text-transform:uppercase}
+.home-hero{padding-block:24px 18px; max-width:40rem}
+.home-hero h1{font-size:clamp(40px,8vw,76px); line-height:.9; font-weight:800; text-transform:uppercase}
 .home-hero h1 span{color:var(--agg)}
 .home-hero h1 em{font-style:normal; color:var(--con)}
-.home-hero p{color:var(--muted); font-size:18px; margin:14px 0 0; max-width:34rem}
+.home-hero p{color:var(--muted); font-size:18px; margin:12px 0 0; max-width:34rem}
 .tiles{display:grid; grid-template-columns:1fr; gap:14px}
 @media (min-width:700px){.tiles{grid-template-columns:1fr 1fr}}
-.tile{position:relative; overflow:hidden; text-align:left; border:1px solid var(--line); border-radius:20px; background:var(--surface); padding:22px; min-height:230px; display:flex; flex-direction:column; justify-content:flex-end; gap:8px; transition:transform .15s ease, border-color .15s}
+.tile{position:relative; overflow:hidden; text-align:left; border:2px solid var(--line); border-radius:20px; background:var(--surface); padding:22px; min-height:220px; display:flex; flex-direction:column; justify-content:flex-end; gap:8px; transition:transform .15s ease, border-color .15s}
 .tile:hover{transform:translateY(-2px); border-color:var(--accent)}
 .tile canvas{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
 .tile > *:not(canvas){position:relative}
@@ -72,7 +75,7 @@ h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0; letter-spaci
 .tile p{margin:0; color:var(--muted); max-width:24rem}
 .tile ul{list-style:none; padding:0; margin:6px 0 0; display:flex; flex-wrap:wrap; gap:6px}
 .tile li{font:500 12px var(--f-mono); padding:4px 8px; border-radius:6px; background:var(--accent-soft); color:var(--ink)}
-.tile .go{position:absolute; top:20px; right:20px; width:44px; height:44px; border-radius:50%; background:var(--accent); color:var(--on-accent); display:grid; place-items:center; font-size:22px; font-weight:700}
+.tile .go{position:absolute; top:20px; right:20px; width:48px; height:48px; border-radius:50%; background:var(--accent); color:var(--on-accent); display:grid; place-items:center; font-size:24px; font-weight:700}
 .home-lower{display:grid; grid-template-columns:1fr; gap:14px; margin-top:14px}
 @media (min-width:860px){.home-lower{grid-template-columns:1.2fr 1fr}}
 .card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:18px}
@@ -100,9 +103,9 @@ h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0; letter-spaci
 .ghost{border:1px solid var(--line); background:transparent; border-radius:10px; padding:8px 12px; font-weight:600; font-size:14px}
 .ghost.armed{border-color:var(--err); color:var(--err)}
 .calc-grid{display:grid; grid-template-columns:minmax(0,1fr); gap:16px; padding-top:16px}
-@media (min-width:920px){.calc-grid{grid-template-columns:minmax(0,1fr) 380px; align-items:start} .results{position:sticky; top:calc(env(safe-area-inset-top,0px) + 76px)}}
+@media (min-width:920px){.calc-grid{grid-template-columns:minmax(0,1fr) 400px; align-items:start} .results{position:sticky; top:calc(env(safe-area-inset-top,0px) + 76px); max-height:calc(100vh - 96px); overflow-y:auto; border-radius:20px}}
 .col{display:flex; flex-direction:column; gap:14px; min-width:0}
-.sect-h{display:flex; justify-content:space-between; align-items:baseline; gap:8px}
+.sect-h{display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap}
 .sect-h h2{font-size:20px; text-transform:uppercase}
 .note{font-size:13px; color:var(--muted)}
 
@@ -126,53 +129,59 @@ h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0; letter-spaci
 .diag .g{stroke:var(--muted); stroke-width:1.2; fill:none}
 .diag .dim{stroke:var(--accent); stroke-width:1.2; stroke-dasharray:3 3; fill:none}
 .diag text{font:600 11px var(--f-mono); fill:var(--accent)}
-.fields{display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:12px}
+.fields{display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:12px}
 .field{display:flex; flex-direction:column; gap:5px; min-width:0}
 .fl{font-size:14px; font-weight:600; display:flex; align-items:center; gap:6px; flex-wrap:wrap}
 .fl i{font-style:normal; font-weight:500; color:var(--muted); font-size:12px}
 .tag{font:600 11px var(--f-mono); min-width:22px; height:20px; padding:0 4px; border-radius:5px; background:var(--accent-soft); color:var(--accent); display:inline-grid; place-items:center}
-.inp{display:flex; align-items:stretch; border:1px solid var(--line); border-radius:10px; background:var(--bg); overflow:hidden; min-height:46px}
+.inp{display:flex; align-items:stretch; border:1px solid var(--line); border-radius:10px; background:var(--bg); overflow:hidden; min-height:48px}
 .inp:focus-within{border-color:var(--accent); box-shadow:0 0 0 1px var(--accent)}
-.inp input{flex:1; min-width:0; width:100%; border:0; background:transparent; padding:10px 12px; font-size:18px; font-weight:600; font-variant-numeric:tabular-nums; outline:none}
-.inp .sep{display:grid; place-items:center; padding-right:8px; color:var(--muted); font:500 13px var(--f-mono)}
-.inp select{border:0; border-left:1px solid var(--line); background:var(--sunk); padding:0 8px; font:500 14px var(--f-mono); outline:none; max-width:96px}
+.inp input{flex:1; min-width:0; width:100%; border:0; background:transparent; padding:10px 12px; font-size:19px; font-weight:600; font-variant-numeric:tabular-nums; outline:none}
+.inp .sep{display:grid; place-items:center; padding:0 12px; color:var(--muted); font:600 14px var(--f-mono); background:var(--sunk); border-left:1px solid var(--line); min-width:48px}
+.inp select{border:0; border-left:1px solid var(--line); background:var(--sunk); padding:0 8px; font:500 14px var(--f-mono); outline:none; max-width:110px}
 .inp.bad{border-color:var(--err)}
 .hint{font-size:12px; color:var(--muted)}
 .area-f{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; border-top:1px dashed var(--line); padding-top:12px}
 .qty{display:flex; align-items:center; gap:6px}
 .qty span{font-size:14px; font-weight:600; margin-right:4px}
-.qty button{width:36px; height:36px; border-radius:10px; border:1px solid var(--line); background:var(--bg); font-size:18px; font-weight:700}
-.qty input{width:56px; text-align:center; height:36px; border:1px solid var(--line); border-radius:10px; background:var(--bg); font-weight:600}
-.area-out{font:600 15px var(--f-mono); font-variant-numeric:tabular-nums}
-.area-out.err{color:var(--muted); font:500 14px var(--f-body)}
+.qty button{width:38px; height:38px; border-radius:10px; border:1px solid var(--line); background:var(--bg); font-size:18px; font-weight:700}
+.qty input{width:58px; text-align:center; height:38px; border:1px solid var(--line); border-radius:10px; background:var(--bg); font-weight:600}
+.area-out{font:600 15px var(--f-mono); font-variant-numeric:tabular-nums; color:var(--go)}
+.area-out.err{color:var(--err); font:500 14px var(--f-body)}
 .add{border:1.5px dashed var(--line); background:transparent; border-radius:16px; padding:14px; font-weight:700; font-size:15px; color:var(--accent)}
 .add:hover{border-color:var(--accent)}
+.calc-btn{border:0; border-radius:16px; background:var(--go); color:var(--on-go); font:800 26px/1 var(--f-display); letter-spacing:.06em; text-transform:uppercase; padding:20px; box-shadow:0 4px 0 var(--panel-deep)}
+.calc-btn:hover{background:var(--go-hover)}
+.calc-btn:active{transform:translateY(2px); box-shadow:0 2px 0 var(--panel-deep)}
 
 .opts{display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px}
 .opts .wide{grid-column:1/-1}
-.sel{min-height:46px; border:1px solid var(--line); border-radius:10px; background:var(--bg); padding:0 10px; font-weight:600; width:100%}
+.sel{min-height:48px; border:1px solid var(--line); border-radius:10px; background:var(--bg); padding:0 10px; font-weight:600; width:100%}
 .densnote{font:500 12px var(--f-mono); color:var(--muted)}
-details.more{border-top:1px solid var(--line); padding-top:12px; margin-top:4px}
-details.more + details.more{margin-top:0}
+details.more{border-top:1px solid var(--line); padding-top:12px; margin-top:12px}
 details.more summary{cursor:pointer; font:700 17px var(--f-display); text-transform:uppercase; letter-spacing:.02em; list-style:none; display:flex; justify-content:space-between; align-items:center}
 details.more summary::-webkit-details-marker{display:none}
 details.more summary::after{content:"+"; font:600 20px var(--f-mono); color:var(--accent)}
 details.more[open] summary::after{content:"−"}
 details.more .opts{margin-top:12px}
-.out{margin-top:12px; background:var(--bg); border-radius:12px; padding:12px 14px; display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px}
-.out div b{display:block; font:700 24px var(--f-display); font-variant-numeric:tabular-nums}
-.out div span{font-size:12px; color:var(--muted)}
-.out p{grid-column:1/-1; margin:0; font-size:13px; color:var(--muted)}
+.out{margin-top:12px; background:var(--panel); color:var(--panel-ink); border-radius:12px; padding:12px 14px; display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px}
+.out div b{display:block; font:800 28px var(--f-display); font-variant-numeric:tabular-nums}
+.out div span{font-size:12px; color:var(--panel-muted)}
+.out p{grid-column:1/-1; margin:0; font-size:13px; color:var(--panel-muted)}
+.out.idle{background:var(--bg); color:var(--muted)}
+.out.idle p{color:var(--muted)}
 
-/* readout panel */
+/* green results box */
 .results{min-width:0; scroll-margin-top:80px}
 .readout{background:var(--panel); color:var(--panel-ink); border-radius:20px; padding:20px; display:flex; flex-direction:column; gap:16px}
+.readout.idle{background:var(--surface); color:var(--ink); border:2px dashed var(--line)}
+.readout.idle .ro-empty{color:var(--muted)}
 .readout .eyebrow{color:var(--panel-muted)}
-.hero{display:flex; flex-wrap:wrap; gap:6px 22px; align-items:baseline}
-.hero div{display:flex; align-items:baseline; gap:6px}
-.big{font:800 clamp(46px,12vw,60px)/1 var(--f-display); color:var(--accent-hi); font-variant-numeric:tabular-nums; letter-spacing:-.01em}
-.big.two{color:var(--panel-ink)}
-.u{font:600 15px var(--f-mono); color:var(--panel-muted)}
+.hero{display:flex; flex-direction:column; gap:4px}
+.hero .line{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap}
+.big{font:800 clamp(64px,16vw,88px)/.95 var(--f-display); color:var(--panel-ink); font-variant-numeric:tabular-nums; letter-spacing:-.01em}
+.big2{font:800 clamp(40px,10vw,52px)/1 var(--f-display); color:var(--panel-ink); font-variant-numeric:tabular-nums}
+.u{font:700 20px var(--f-display); color:var(--panel-muted); text-transform:uppercase; letter-spacing:.04em}
 .conv{font:500 13px var(--f-mono); color:var(--panel-muted); font-variant-numeric:tabular-nums}
 .rows{margin:0; display:flex; flex-direction:column}
 .rows div{display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-top:1px solid var(--panel-line); font-size:14px}
@@ -180,39 +189,46 @@ details.more .opts{margin-top:12px}
 .rows dd{margin:0; font-weight:600; font-variant-numeric:tabular-nums; text-align:right}
 .rows .tot dt,.rows .tot dd{color:var(--panel-ink); font-weight:700}
 .tiles3{display:grid; grid-template-columns:1fr 1fr; gap:8px}
-.tl{background:rgb(255 255 255 / .06); border:1px solid var(--panel-line); border-radius:12px; padding:12px}
+.tl{background:var(--panel-deep); border-radius:12px; padding:12px}
 .tl.full{grid-column:1/-1}
 .tl .k{font:600 11px var(--f-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--panel-muted)}
-.tl .v{font:700 28px/1.1 var(--f-display); font-variant-numeric:tabular-nums; margin-top:4px}
+.tl .v{font:800 32px/1.1 var(--f-display); font-variant-numeric:tabular-nums; margin-top:4px}
 .tl .s{font-size:12px; color:var(--panel-muted)}
 .tl.muted .v{font:500 14px var(--f-body); color:var(--panel-muted)}
 .bagtable{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:8px}
 .bagtable div{text-align:center; padding:6px 2px; border-radius:8px; border:1px solid var(--panel-line)}
-.bagtable div.on{border-color:var(--accent-hi); background:rgb(255 255 255 / .06)}
-.bagtable b{display:block; font:700 20px var(--f-display)}
+.bagtable div.on{border-color:var(--panel-ink); border-width:2px}
+.bagtable b{display:block; font:800 22px var(--f-display)}
 .bagtable span{font:500 11px var(--f-mono); color:var(--panel-muted)}
-.advice{border-radius:12px; padding:12px 14px; font-size:14px; background:rgb(255 255 255 / .06); border-left:3px solid var(--accent-hi)}
-.advice b{color:var(--panel-ink)}
-.ro-empty{color:var(--panel-muted); font-size:15px; margin:0}
+.advice{border-radius:12px; padding:12px 14px; font-size:14px; background:var(--panel-deep); border-left:3px solid var(--panel-ink)}
+.eqs{background:var(--panel-deep); border-radius:12px; padding:12px 14px}
+.eqs h3{font-size:16px; text-transform:uppercase; letter-spacing:.04em; margin-bottom:6px}
+.eqs ol{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px}
+.eqs li{font:500 13px/1.45 var(--f-mono); font-variant-numeric:tabular-nums; overflow-wrap:anywhere}
+.eqs li small{display:block; font:600 11px var(--f-mono); letter-spacing:.05em; text-transform:uppercase; color:var(--panel-muted)}
+.eqs li b{color:var(--panel-ink)}
+.ro-empty{font-size:15px; margin:0}
 .actions{display:flex; gap:8px; flex-wrap:wrap}
-.btn{flex:1; min-height:44px; border-radius:12px; border:0; background:var(--accent-hi); color:#1A1814; font-weight:700; font-size:15px; padding:0 14px}
-.btn.alt{background:transparent; color:var(--panel-ink); border:1px solid var(--panel-line)}
+.btn{flex:1; min-height:44px; border-radius:12px; border:0; background:var(--panel-ink); color:var(--panel); font-weight:700; font-size:15px; padding:0 14px}
+.btn.alt{background:transparent; color:var(--panel-ink); border:1px solid var(--panel-ink)}
 .saverow{display:flex; gap:8px}
-.saverow input{flex:1; min-width:0; min-height:44px; border-radius:12px; border:1px solid var(--panel-line); background:rgb(255 255 255 / .06); color:var(--panel-ink); padding:0 12px}
-.copybox{width:100%; min-height:140px; border-radius:12px; background:rgb(0 0 0 / .25); color:var(--panel-ink); border:1px solid var(--panel-line); font:500 12px var(--f-mono); padding:10px}
+.saverow input{flex:1; min-width:0; min-height:44px; border-radius:12px; border:1px solid var(--panel-line); background:var(--panel-deep); color:var(--panel-ink); padding:0 12px}
+.copybox{width:100%; min-height:140px; border-radius:12px; background:var(--panel-deep); color:var(--panel-ink); border:1px solid var(--panel-line); font:500 12px var(--f-mono); padding:10px}
 .fine{font-size:12px; color:var(--panel-muted); margin:0}
 
 /* phone bottom bar */
 .bar{position:fixed; left:0; right:0; bottom:0; z-index:6; background:var(--panel); color:var(--panel-ink); padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px)); display:flex; align-items:center; gap:12px; box-shadow:0 -6px 20px rgb(0 0 0 / .2)}
-.bar .bv{flex:1; min-width:0; font:700 22px var(--f-display); font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.bar .bv{flex:1; min-width:0; font:800 24px var(--f-display); font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .bar .bv small{font:500 12px var(--f-mono); color:var(--panel-muted); display:block}
-.bar button{border:0; border-radius:10px; background:var(--accent-hi); color:#1A1814; font-weight:700; padding:10px 14px}
+.bar button{border:0; border-radius:10px; background:var(--panel-ink); color:var(--panel); font-weight:800; padding:12px 16px; font-size:15px}
 @media (min-width:920px){.bar{display:none}}
 .mode-calc .wrap.main{padding-bottom:110px}
 @media (min-width:920px){.mode-calc .wrap.main{padding-bottom:40px}}
 
 .toast{position:fixed; left:50%; bottom:calc(90px + env(safe-area-inset-bottom,0px)); transform:translateX(-50%) translateY(20px); background:var(--ink); color:var(--bg); padding:10px 16px; border-radius:999px; font-weight:600; font-size:14px; opacity:0; pointer-events:none; transition:.2s; z-index:20}
 .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+@keyframes pop{from{transform:scale(.97); opacity:.6} to{transform:none; opacity:1}}
+.readout.fresh{animation:pop .25s ease-out}
 @media (prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important}}
 </style>
 
@@ -221,29 +237,29 @@ details.more .opts{margin-top:12px}
 <div id="home" class="screen">
   <div class="wrap">
     <div class="home-top">
-      <div class="brand"><span class="brand-mark"><svg viewBox="0 0 18 18"><circle cx="5" cy="12" r="3" fill="var(--agg-hi)"/><circle cx="11" cy="13" r="2.4" fill="var(--bg)"/><circle cx="9" cy="7" r="2.8" fill="var(--con-hi)"/><circle cx="14.5" cy="8.5" r="1.8" fill="var(--bg)"/></svg></span>Yard &amp; Ton</div>
-      <div class="seg" role="group" aria-label="Units"><button data-act="sys" data-v="imp">Imperial</button><button data-act="sys" data-v="met">Metric</button></div>
+      <div class="brand"><span class="brand-mark"><svg viewBox="0 0 18 18"><circle cx="5" cy="12" r="3" fill="var(--agg)"/><circle cx="11" cy="13" r="2.4" fill="var(--bg)"/><circle cx="9" cy="7" r="2.8" fill="var(--con)"/><circle cx="14.5" cy="8.5" r="1.8" fill="var(--bg)"/></svg></span>Yard &amp; Ton</div>
+      <div class="seg" role="group" aria-label="Units"><button data-act="sys" data-v="imp">Feet</button><button data-act="sys" data-v="met">Meters</button></div>
     </div>
     <div class="home-hero">
       <h1><span>Aggregate</span> &amp; <em>Concrete</em> Calculator</h1>
-      <p>Work out how much stone, gravel, soil or concrete to order. Enter sizes in inches, feet, yards or metres, mix them freely, and get volume, weight, bags, truckloads and cost.</p>
+      <p>Enter your measurements in feet or meters and get the cubic yards or cubic meters to order.</p>
     </div>
     <div class="tiles">
       <button class="tile" data-act="go" data-v="aggregate" id="tileAgg">
         <canvas data-tex="agg"></canvas>
         <span class="go" aria-hidden="true">→</span>
-        <span class="eyebrow">Calculator 01</span>
-        <h2>Aggregate</h2>
+        <span class="eyebrow">Button 1</span>
+        <h2>Aggregate Calculator</h2>
         <p>Gravel, crushed stone, road base, sand, topsoil, mulch and more.</p>
-        <ul><li>yd³ / m³</li><li>tons / tonnes</li><li>bags</li><li>truckloads</li><li>cost</li></ul>
+        <ul><li>cubic yards / m³</li><li>tons</li><li>bags</li><li>truckloads</li><li>cost</li></ul>
       </button>
       <button class="tile mode-con" data-act="go" data-v="concrete" id="tileCon">
         <canvas data-tex="con"></canvas>
         <span class="go" aria-hidden="true">→</span>
-        <span class="eyebrow">Calculator 02</span>
-        <h2>Concrete</h2>
+        <span class="eyebrow">Button 2</span>
+        <h2>Concrete Calculator</h2>
         <p>Slabs, footings, walls, columns, stairs, post holes and curbs.</p>
-        <ul><li>premix bags</li><li>ready-mix trucks</li><li>mix ratios</li><li>rebar</li><li>cost</li></ul>
+        <ul><li>cubic yards / m³</li><li>bags</li><li>ready-mix trucks</li><li>mix ratios</li><li>rebar</li></ul>
       </button>
     </div>
     <div class="home-lower">
@@ -255,13 +271,13 @@ details.more .opts{margin-top:12px}
         <h2>Quick reference</h2>
         <dl class="ref">
           <div><dt>1 cubic yard</dt><dd class="num">27 ft³ · 0.765 m³</dd></div>
-          <div><dt>1 cubic metre</dt><dd class="num">35.31 ft³ · 1.308 yd³</dd></div>
+          <div><dt>1 cubic meter</dt><dd class="num">35.31 ft³ · 1.308 yd³</dd></div>
+          <div><dt>1 foot</dt><dd class="num">0.3048 m</dd></div>
           <div><dt>1 US ton</dt><dd class="num">2,000 lb · 0.907 t</dd></div>
-          <div><dt>1 inch</dt><dd class="num">2.54 cm</dd></div>
-          <div><dt>Gravel driveway depth</dt><dd>4–6 in · 10–15 cm</dd></div>
-          <div><dt>Path / patio gravel</dt><dd>2–3 in · 5–8 cm</dd></div>
-          <div><dt>Patio / walkway slab</dt><dd>4 in · 10 cm</dd></div>
-          <div><dt>Driveway slab</dt><dd>5–6 in · 12–15 cm</dd></div>
+          <div><dt>Gravel driveway depth</dt><dd>0.33–0.5 ft · 0.10–0.15 m</dd></div>
+          <div><dt>Path / patio gravel</dt><dd>0.17–0.25 ft · 0.05–0.08 m</dd></div>
+          <div><dt>Patio / walkway slab</dt><dd>0.33 ft · 0.10 m</dd></div>
+          <div><dt>Driveway slab</dt><dd>0.42–0.5 ft · 0.12–0.15 m</dd></div>
         </dl>
       </section>
     </div>
@@ -273,22 +289,23 @@ details.more .opts{margin-top:12px}
     <div class="wrap">
       <button class="back" data-act="go" data-v="" aria-label="Back to home">←</button>
       <h1><i></i><span id="calcTitle">Aggregate</span></h1>
-      <div class="seg" role="group" aria-label="Units"><button data-act="sys" data-v="imp">Imperial</button><button data-act="sys" data-v="met">Metric</button></div>
+      <div class="seg" role="group" aria-label="Units"><button data-act="sys" data-v="imp">Feet</button><button data-act="sys" data-v="met">Meters</button></div>
       <button class="ghost" data-act="reset" id="resetBtn">Clear</button>
     </div>
   </div>
   <div class="wrap main">
     <div class="calc-grid">
       <div class="col">
-        <div class="sect-h"><h2>Areas</h2><span class="note">Tip: type 12' 6" or 3 1/2 in any box</span></div>
+        <div class="sect-h"><h2>Measurements</h2><span class="note" id="unitNote"></span></div>
         <div class="col" id="areas"></div>
         <button class="add" data-act="add">+ Add another area</button>
+        <button class="calc-btn" data-act="calc">Calculate</button>
         <section class="card" id="optsCard"></section>
       </div>
       <aside class="results" id="results" aria-live="polite"></aside>
     </div>
   </div>
-  <div class="bar" id="bar"><div class="bv" id="barVal"></div><button data-act="details">Details ↓</button></div>
+  <div class="bar" id="bar"><div class="bv" id="barVal"></div><button data-act="barbtn" id="barBtn">Calculate</button></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -298,65 +315,64 @@ const $=(s,r=document)=>r.querySelector(s);
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-/* ---------- units ---------- */
-const LEN={in:.0254,ft:.3048,yd:.9144,mm:.001,cm:.01,m:1};
-const AREA={'ft²':.09290304,'yd²':.83612736,'m²':1};
-const LEN_OPTS=['ft','ftin','in','yd','m','cm','mm'];
-const ULAB={ftin:'ft+in'};
+/* ---------- units: feet or meters only ---------- */
+const LEN={ft:.3048,m:1};
 const M3_YD3=.764554858, M3_FT3=.0283168466, KG_TON=907.18474, KG_LB=.45359237;
+const U=()=>S.sys==='imp'?'ft':'m';
+const VU=()=>S.sys==='imp'?'yd³':'m³';
 
 function parseFrac(s){
   s=String(s??'').trim().replace(',','.'); if(!s) return NaN; let m;
   if((m=s.match(/^(\d+(?:\.\d+)?)[\s-]+(\d+)\/(\d+)$/))) return +m[1]+m[2]/m[3];
-  if((m=s.match(/^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/))) return m[1]/m[2];
+  if((m=s.match(/^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/))) return m[2]>0?m[1]/m[2]:NaN;
   if(/^(\d+\.?\d*|\.\d+)$/.test(s)) return parseFloat(s);
   return NaN;
 }
-const blank=f=>!String(f.v??'').trim() && !String(f.v2??'').trim();
+const blank=f=>!String(f.v??'').trim();
+/* returns meters (len), m² (area) or a plain count */
 function fieldVal(f,kind){
-  if(kind==='count') return parseFrac(f.v);
-  if(kind==='area') return parseFrac(f.v)*AREA[f.u];
-  if(f.u==='ftin'){
-    const a=String(f.v||'').trim(), b=String(f.v2||'').trim(); if(!a&&!b) return NaN;
-    const ft=a?parseFrac(a):0, inch=b?parseFrac(b):0;
-    return (isNaN(ft)||isNaN(inch))?NaN:ft*.3048+inch*.0254;
-  }
-  const s=String(f.v||'').trim();
-  if(/['"’”′″]/.test(s)){
-    const m=s.replace(/[’′]/g,"'").replace(/[”″]/g,'"').match(/^(?:([\d.\s\/-]+?)\s*')?\s*(?:([\d.\s\/-]+?)\s*"?)?$/);
-    if(!m||(!m[1]&&!m[2])) return NaN;
-    const ft=m[1]?parseFrac(m[1]):0, inch=m[2]?parseFrac(m[2]):0;
-    return (isNaN(ft)||isNaN(inch))?NaN:ft*.3048+inch*.0254;
-  }
-  return parseFrac(s)*LEN[f.u];
+  const n=parseFrac(f.v);
+  if(kind==='count') return n;
+  if(kind==='area') return n*LEN[U()]*LEN[U()];
+  return n*LEN[U()];
 }
-const r5=n=>String(+n.toPrecision(5));
+const r3=n=>String(+n.toFixed(Math.abs(n)<1?4:3));
 function fmt(n,d=2){ if(!isFinite(n)) return '–'; return n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}); }
-function fmtS(n){ // smart decimals
-  if(!isFinite(n)) return '–'; const a=Math.abs(n);
-  return fmt(n, a>=1000?0:a>=100?1:2);
-}
+function fmtS(n){ if(!isFinite(n)) return '–'; const a=Math.abs(n); return fmt(n, a>=1000?0:a>=100?1:2); }
+const fe=n=>{ if(!isFinite(n)) return '–'; const a=Math.abs(n); return (+n.toFixed(a>=100?1:a>=1?2:3)).toLocaleString('en-US',{maximumFractionDigits:3}); };
 
 /* ---------- shapes ---------- */
 const F=(k,label,kind,tag,x={})=>({k,label,kind,tag,...x});
 const SHAPES={
   agg:{
-    rect:{name:'Rectangle',fields:[F('L','Length','len','L'),F('W','Width','len','W'),F('D','Depth','thin','D')],vol:v=>v.L*v.W*v.D,area:v=>v.L*v.W},
-    circle:{name:'Circle',fields:[F('Di','Diameter','len','Ø'),F('D','Depth','thin','D')],vol:v=>Math.PI*v.Di*v.Di/4*v.D,area:v=>Math.PI*v.Di*v.Di/4},
-    ring:{name:'Ring border',fields:[F('Do','Outer diameter','len','Ø1'),F('Dn','Inner diameter','len','Ø2'),F('D','Depth','thin','D')],check:v=>v.Dn<v.Do||'Inner diameter must be smaller than outer',vol:v=>Math.PI*(v.Do*v.Do-v.Dn*v.Dn)/4*v.D,area:v=>Math.PI*(v.Do*v.Do-v.Dn*v.Dn)/4},
-    tri:{name:'Triangle',fields:[F('B','Base','len','B'),F('H','Height','len','H'),F('D','Depth','thin','D')],vol:v=>v.B*v.H/2*v.D,area:v=>v.B*v.H/2},
-    known:{name:'Known area',fields:[F('A','Area','area','A'),F('D','Depth','thin','D')],vol:v=>v.A*v.D,area:v=>v.A},
+    rect:{name:'Rectangle',fields:[F('L','Length','len','L'),F('W','Width','len','W'),F('D','Depth','depth','D')],vol:v=>v.L*v.W*v.D,area:v=>v.L*v.W,
+      eq:c=>`${c.L} × ${c.W} × ${c.D}`},
+    circle:{name:'Circle',fields:[F('Di','Diameter','len','Ø'),F('D','Depth','depth','D')],vol:v=>Math.PI*v.Di*v.Di/4*v.D,area:v=>Math.PI*v.Di*v.Di/4,
+      eq:c=>`π × (${c.Di} ÷ 2)² × ${c.D}`},
+    ring:{name:'Ring border',fields:[F('Do','Outer diameter','len','Ø1'),F('Dn','Inner diameter','len','Ø2'),F('D','Depth','depth','D')],check:v=>v.Dn<v.Do||'Inner diameter must be smaller than outer',vol:v=>Math.PI*(v.Do*v.Do-v.Dn*v.Dn)/4*v.D,area:v=>Math.PI*(v.Do*v.Do-v.Dn*v.Dn)/4,
+      eq:c=>`π × (${c.Do}² − ${c.Dn}²) ÷ 4 × ${c.D}`},
+    tri:{name:'Triangle',fields:[F('B','Base','len','B'),F('H','Height','len','H'),F('D','Depth','depth','D')],vol:v=>v.B*v.H/2*v.D,area:v=>v.B*v.H/2,
+      eq:c=>`${c.B} × ${c.H} ÷ 2 × ${c.D}`},
+    known:{name:'Known area',fields:[F('A','Area','area','A'),F('D','Depth','depth','D')],vol:v=>v.A*v.D,area:v=>v.A,
+      eq:c=>`${c.A} × ${c.D}`},
   },
   con:{
-    slab:{name:'Slab',fields:[F('L','Length','len','L'),F('W','Width','len','W'),F('T','Thickness','thin','T')],vol:v=>v.L*v.W*v.T,area:v=>v.L*v.W},
-    footing:{name:'Footing',fields:[F('L','Length','len','L'),F('W','Width','thin','W'),F('D','Depth','thin','D')],vol:v=>v.L*v.W*v.D,qty:'Footings'},
-    wall:{name:'Wall',fields:[F('L','Length','len','L'),F('H','Height','len','H'),F('T','Thickness','thin','T')],vol:v=>v.L*v.H*v.T,qty:'Walls'},
-    column:{name:'Round column',fields:[F('Di','Diameter','thin','Ø'),F('H','Height','len','H')],vol:v=>Math.PI*v.Di*v.Di/4*v.H,qty:'Columns'},
-    stairs:{name:'Stairs',fields:[F('W','Stair width','len','W'),F('R','Rise per step','thin','R'),F('T','Run (tread depth)','thin','T'),F('N','Number of steps','count','N'),F('P','Top landing depth','len','P',{opt:true})],
-      vol:v=>{const n=Math.round(v.N); return v.W*v.T*v.R*n*(n+1)/2 + v.W*v.P*v.R*n},qty:'Flights'},
-    holes:{name:'Post holes',fields:[F('Di','Hole diameter','thin','Ø'),F('D','Hole depth','thin','D'),F('P','Post width','thin','P',{opt:true,hint:'Square post set in the hole. Leave blank if none.'})],
-      check:v=>v.P<v.Di*0.9||'Post is too wide for the hole',vol:v=>(Math.PI*v.Di*v.Di/4 - v.P*v.P)*v.D,qty:'Holes'},
-    curb:{name:'Curb & gutter',fields:[F('L','Length','len','L'),F('CW','Curb width','thin','CW'),F('CH','Curb height','thin','CH'),F('GW','Gutter width','thin','GW'),F('GT','Gutter thickness','thin','GT')],vol:v=>v.L*(v.CW*v.CH+v.GW*v.GT)},
+    slab:{name:'Slab',fields:[F('L','Length','len','L'),F('W','Width','len','W'),F('T','Thickness','depth','T')],vol:v=>v.L*v.W*v.T,area:v=>v.L*v.W,
+      eq:c=>`${c.L} × ${c.W} × ${c.T}`},
+    footing:{name:'Footing',fields:[F('L','Length','len','L'),F('W','Width','len','W'),F('D','Depth','depth','D')],vol:v=>v.L*v.W*v.D,qty:'Footings',
+      eq:c=>`${c.L} × ${c.W} × ${c.D}`},
+    wall:{name:'Wall',fields:[F('L','Length','len','L'),F('H','Height','len','H'),F('T','Thickness','depth','T')],vol:v=>v.L*v.H*v.T,qty:'Walls',
+      eq:c=>`${c.L} × ${c.H} × ${c.T}`},
+    column:{name:'Round column',fields:[F('Di','Diameter','len','Ø'),F('H','Height','len','H')],vol:v=>Math.PI*v.Di*v.Di/4*v.H,qty:'Columns',
+      eq:c=>`π × (${c.Di} ÷ 2)² × ${c.H}`},
+    stairs:{name:'Stairs',fields:[F('W','Stair width','len','W'),F('R','Rise per step','depth','R'),F('T','Run (tread depth)','depth','T'),F('N','Number of steps','count','N'),F('P','Top landing depth','len','P',{opt:true})],
+      vol:v=>{const n=Math.round(v.N); return v.W*v.T*v.R*n*(n+1)/2 + v.W*v.P*v.R*n},qty:'Flights',
+      eq:(c,v)=>{const n=Math.round(v.N); return `${c.W} × ${c.T} × ${c.R} × (${n} × ${n+1} ÷ 2)`+(v.P>0?` + ${c.W} × ${c.P} × ${c.R} × ${n}`:'');}},
+    holes:{name:'Post holes',fields:[F('Di','Hole diameter','depth','Ø'),F('D','Hole depth','len','D'),F('P','Post width','depth','P',{opt:true,hint:'Square post set in the hole. Leave blank if none.'})],
+      check:v=>v.P<v.Di*0.9||'Post is too wide for the hole',vol:v=>(Math.PI*v.Di*v.Di/4 - v.P*v.P)*v.D,qty:'Holes',
+      eq:(c,v)=>v.P>0?`(π × (${c.Di} ÷ 2)² − ${c.P}²) × ${c.D}`:`π × (${c.Di} ÷ 2)² × ${c.D}`},
+    curb:{name:'Curb & gutter',fields:[F('L','Length','len','L'),F('CW','Curb width','depth','CW'),F('CH','Curb height','depth','CH'),F('GW','Gutter width','depth','GW'),F('GT','Gutter thickness','depth','GT')],vol:v=>v.L*(v.CW*v.CH+v.GW*v.GT),
+      eq:c=>`${c.L} × (${c.CW} × ${c.CH} + ${c.GW} × ${c.GT})`},
   }
 };
 
@@ -388,7 +404,7 @@ const MATS=[
   ['limestone','Crushed limestone',1550,10],['sand','Sand (dry)',1600,0],['sandw','Sand (wet)',1920,0],['fill','Fill dirt',1700,10],
   ['topsoil','Topsoil',1250,0],['mulch','Mulch / bark',400,0],['riprap','Rip rap',1780,0],['lava','Lava rock',600,0],['custom','Custom density…',null,0]
 ].map(([id,name,d,c])=>({id,name,d,c}));
-const DENS_U={'kg/m³':1,'lb/ft³':16.018463,'t/yd³':KG_TON/M3_YD3,'t/m³':1000};
+const DENS_U={'t/yd³':KG_TON/M3_YD3,'t/m³':1000,'lb/ft³':16.018463,'kg/m³':1};
 const AGG_BAGS=[
   ['cf05','0.5 ft³ bag',{v:.5*M3_FT3}],['cf075','0.75 ft³ bag',{v:.75*M3_FT3}],['cf1','1 ft³ bag',{v:M3_FT3}],['cf2','2 ft³ bag (mulch)',{v:2*M3_FT3}],
   ['lb50','50 lb bag',{m:50*KG_LB}],['kg20','20 kg bag',{m:20}],['kg25','25 kg bag',{m:25}],['bulk850','Bulk bag (~850 kg)',{m:850}],['bulk1t','Bulk bag (1 tonne)',{m:1000}]
@@ -403,12 +419,11 @@ const CON_DENS=2400;
 
 /* ---------- state ---------- */
 let uid=Date.now()%100000;
-const defUnit=(kind,sys)=>kind==='len'?(sys==='imp'?'ft':'m'):kind==='thin'?(sys==='imp'?'in':'cm'):kind==='area'?(sys==='imp'?'ft²':'m²'):'';
-function newArea(mode,shape,sys,vals={},old){
+function newArea(mode,shape,vals={},old){
   const a={id:'a'+(++uid),shape,qty:'1',dims:{}};
   for(const f of SHAPES[mode][shape].fields){
-    const prev=old&&old.dims[f.k];
-    a.dims[f.k]= prev && (f.kind==='count'||(prev.u in AREA)===(f.kind==='area')) ? {...prev} : {v:vals[f.k]??'',v2:'',u:defUnit(f.kind,sys)};
+    const prev=old&&old.dims[f.k], prevDef=old&&SHAPES[mode][old.shape].fields.find(x=>x.k===f.k);
+    a.dims[f.k]=prev&&prevDef&&prevDef.kind===f.kind?{v:prev.v}:{v:vals[f.k]??''};
   }
   if(old) a.qty=old.qty;
   return a;
@@ -416,35 +431,38 @@ function newArea(mode,shape,sys,vals={},old){
 function defaults(mode,sys){
   const imp=sys==='imp';
   if(mode==='agg') return {
-    areas:[newArea('agg','rect',sys,imp?{L:'20',W:'10',D:'3'}:{L:'6',W:'3',D:'8'})],
-    opts:{mat:'gravel',dens:{v:'',u:imp?'lb/ft³':'kg/m³'},comp:'0',waste:'5',bag:imp?'cf05':'kg25',truck:{v:imp?'10':'20',u:imp?'yd³':'t'},price:'',per:imp?'ton':'t'}
+    areas:[newArea('agg','rect',imp?{L:'20',W:'10',D:'0.25'}:{L:'6',W:'3',D:'0.08'})],
+    opts:{mat:'gravel',dens:{v:'',u:imp?'t/yd³':'t/m³'},comp:'0',waste:'5',bag:imp?'cf05':'kg25',truck:{v:imp?'10':'8',u:imp?'yd³':'m³'},price:'',per:imp?'yd³':'m³'}
   };
   return {
-    areas:[newArea('con','slab',sys,imp?{L:'12',W:'10',T:'4'}:{L:'4',W:'3',T:'10'})],
+    areas:[newArea('con','slab',imp?{L:'12',W:'10',T:'0.33'}:{L:'4',W:'3',T:'0.1'})],
     opts:{waste:'10',bag:imp?'lb80':'kg25',bagPrice:'',rmPrice:'',rmPer:imp?'yd³':'m³',truck:{v:imp?'10':'8',u:imp?'yd³':'m³'},
-      ratio:'1:2:3',cbag:imp?'94lb':'25kg',sp:{v:imp?'12':'30',v2:'',u:imp?'in':'cm'},cover:{v:imp?'3':'7.5',v2:'',u:imp?'in':'cm'},stock:imp?'20ft':'6m'}
+      ratio:'1:2:3',cbag:imp?'94lb':'25kg',sp:{v:imp?'1':'0.3'},cover:{v:imp?'0.25':'0.075'},stock:imp?'20ft':'6m'}
   };
 }
-const guessSys=()=>{try{return /^en-(US|LR)|^my/i.test(navigator.language||'')?'imp':'met'}catch(e){return 'imp'}};
-const S=LS.get('acc_state',null)||{};
-S.sys=S.sys||guessSys(); S.cur=S.cur||(S.sys==='imp'?'$':'$');
+const KEY='acc_state_v2', SKEY='acc_saved_v2';
+const S=LS.get(KEY,null)||{};
+S.sys=S.sys==='met'?'met':'imp';               // feet by default
+S.cur=S.cur||'$';
 if(!S.agg||!S.agg.areas) S.agg=defaults('agg',S.sys);
 if(!S.con||!S.con.areas) S.con=defaults('con',S.sys);
 S.mode=null;
-const save=()=>LS.set('acc_state',{sys:S.sys,cur:S.cur,agg:S.agg,con:S.con});
+const calced={agg:false,con:false};
+const save=()=>LS.set(KEY,{sys:S.sys,cur:S.cur,agg:S.agg,con:S.con});
 
-/* ---------- rendering: areas ---------- */
-function unitSel(id,f,kind,a,k){
-  const opts=kind==='area'?Object.keys(AREA):LEN_OPTS;
-  return `<select id="${id}-u" aria-label="Unit" data-a="${a}" data-k="${k}" data-p="u">${opts.map(o=>`<option value="${o}"${o===f.u?' selected':''}>${ULAB[o]||o}</option>`).join('')}</select>`;
+/* switching feet <-> meters converts every typed measurement so nothing changes size */
+function convertAll(from,to){
+  convertOther(from,to,'agg'); convertOther(from,to,'con');
 }
+
+/* ---------- rendering: inputs ---------- */
+const unitLabel=kind=>kind==='area'?U()+'²':U();
+const HINT={imp:'3 in = 0.25 ft · 4 in = 0.33 ft · 6 in = 0.5 ft',met:'5 cm = 0.05 m · 10 cm = 0.1 m · 15 cm = 0.15 m'};
 function fieldHTML(a,f){
-  const d=a.dims[f.k], id=`f-${a.id}-${f.k}`, base=`data-a="${a.id}" data-k="${f.k}"`;
-  let inner;
-  if(f.kind==='count') inner=`<input id="${id}" inputmode="numeric" ${base} data-p="v" value="${esc(d.v)}" placeholder="0">`;
-  else if(d.u==='ftin') inner=`<input id="${id}" inputmode="decimal" ${base} data-p="v" value="${esc(d.v)}" placeholder="0"><span class="sep">ft</span><input id="${id}-2" inputmode="decimal" aria-label="${esc(f.label)} inches" ${base} data-p="v2" value="${esc(d.v2)}" placeholder="0"><span class="sep">in</span>`+unitSel(id,d,f.kind,a.id,f.k);
-  else inner=`<input id="${id}" inputmode="decimal" ${base} data-p="v" value="${esc(d.v)}" placeholder="0">`+unitSel(id,d,f.kind,a.id,f.k);
-  return `<div class="field"><label class="fl" for="${id}"><b class="tag">${f.tag}</b>${f.label}${f.opt?' <i>optional</i>':''}</label><div class="inp" id="w-${id}">${inner}</div>${f.hint?`<span class="hint">${f.hint}</span>`:''}</div>`;
+  const d=a.dims[f.k], id=`f-${a.id}-${f.k}`;
+  const inner=`<input id="${id}" inputmode="${f.kind==='count'?'numeric':'decimal'}" data-a="${a.id}" data-k="${f.k}" value="${esc(d.v)}" placeholder="0" autocomplete="off">`+(f.kind==='count'?`<span class="sep">#</span>`:`<span class="sep">${unitLabel(f.kind)}</span>`);
+  const hint=f.hint||(f.kind==='depth'&&(f.k==='D'||f.k==='T')?HINT[S.sys]:'');
+  return `<div class="field"><label class="fl" for="${id}"><b class="tag">${f.tag}</b>${f.label}${f.opt?' <i>optional</i>':''}</label><div class="inp" id="w-${id}">${inner}</div>${hint?`<span class="hint">${hint}</span>`:''}</div>`;
 }
 function areaHTML(a,i,m){
   const sh=SHAPES[m][a.shape], n=S[m].areas.length;
@@ -457,33 +475,30 @@ function areaHTML(a,i,m){
 }
 const opt=(v,l,cur)=>`<option value="${esc(v)}"${String(v)===String(cur)?' selected':''}>${esc(l)}</option>`;
 const curSel=()=>`<select class="sel" id="o-cur" data-g="cur" aria-label="Currency">${CURS.map(c=>opt(c,c,S.cur)).join('')}</select>`;
-function numField(id,label,path,val,suffix,tag){
-  return `<div class="field"><label class="fl" for="${id}">${label}</label><div class="inp"><input id="${id}" inputmode="decimal" data-o="${path}" value="${esc(val)}" placeholder="0">${suffix?`<span class="sep">${suffix}</span>`:''}${tag||''}</div></div>`;
-}
-function lenOpt(id,label,path,f){
-  return `<div class="field"><label class="fl" for="${id}">${label}</label><div class="inp"><input id="${id}" inputmode="decimal" data-o="${path}.v" value="${esc(f.v)}" placeholder="0"><select aria-label="Unit" data-o="${path}.u" data-conv="1">${['in','cm','mm','ft','m'].map(u=>opt(u,u,f.u)).join('')}</select></div></div>`;
+function numField(id,label,path,val,suffix){
+  return `<div class="field"><label class="fl" for="${id}">${label}</label><div class="inp"><input id="${id}" inputmode="decimal" data-o="${path}" value="${esc(val)}" placeholder="0" autocomplete="off">${suffix?`<span class="sep">${suffix}</span>`:''}</div></div>`;
 }
 function aggOptsHTML(o){
   const mat=MATS.find(m=>m.id===o.mat)||MATS[0];
   return `<div class="sect-h"><h2>Material &amp; order</h2></div>
   <div class="opts" style="margin-top:12px">
-    <div class="field wide"><label class="fl" for="o-mat">Material</label><select class="sel" id="o-mat" data-o="mat" data-re="1">${MATS.map(m=>opt(m.id,m.name,o.mat)).join('')}</select><span class="densnote" id="densNote"></span></div>
+    <div class="field wide"><label class="fl" for="o-mat">Material</label><select class="sel" id="o-mat" data-o="mat">${MATS.map(m=>opt(m.id,m.name,o.mat)).join('')}</select><span class="densnote" id="densNote"></span></div>
     ${mat.id==='custom'?`<div class="field"><label class="fl" for="o-dens">Density</label><div class="inp"><input id="o-dens" inputmode="decimal" data-o="dens.v" value="${esc(o.dens.v)}" placeholder="0"><select aria-label="Density unit" data-o="dens.u">${Object.keys(DENS_U).map(u=>opt(u,u,o.dens.u)).join('')}</select></div></div>`:''}
     ${numField('o-comp','Compaction allowance','comp',o.comp,'%')}
     ${numField('o-waste','Waste / overage','waste',o.waste,'%')}
     <div class="field"><label class="fl" for="o-bag">Bag size</label><select class="sel" id="o-bag" data-o="bag">${AGG_BAGS.map(b=>opt(b.id,b.name,o.bag)).join('')}</select></div>
     <div class="field"><label class="fl" for="o-truck">Truck capacity</label><div class="inp"><input id="o-truck" inputmode="decimal" data-o="truck.v" value="${esc(o.truck.v)}"><select aria-label="Truck unit" data-o="truck.u">${[['yd³','yd³'],['m³','m³'],['ton','US tons'],['t','tonnes']].map(([v,l])=>opt(v,l,o.truck.u)).join('')}</select></div></div>
-    <div class="field"><label class="fl" for="o-price">Price</label><div class="inp"><input id="o-price" inputmode="decimal" data-o="price" value="${esc(o.price)}" placeholder="optional"><select aria-label="Priced per" data-o="per">${[['ton','/ US ton'],['t','/ tonne'],['yd³','/ yd³'],['m³','/ m³'],['bag','/ bag']].map(([v,l])=>opt(v,l,o.per)).join('')}</select></div></div>
+    <div class="field"><label class="fl" for="o-price">Price</label><div class="inp"><input id="o-price" inputmode="decimal" data-o="price" value="${esc(o.price)}" placeholder="optional"><select aria-label="Priced per" data-o="per">${[['yd³','/ yd³'],['m³','/ m³'],['ton','/ US ton'],['t','/ tonne'],['bag','/ bag']].map(([v,l])=>opt(v,l,o.per)).join('')}</select></div></div>
     <div class="field"><label class="fl" for="o-cur">Currency</label>${curSel()}</div>
   </div>
-  <p class="note" style="margin:10px 0 0">Compaction adds material for bases that get tamped or rolled (road base 15–25%). Material is fluffed up when loose.</p>`;
+  <p class="note" style="margin:10px 0 0">Compaction adds material for bases that get tamped or rolled (road base 15–25%).</p>`;
 }
 function conOptsHTML(o){
   return `<div class="sect-h"><h2>Order options</h2></div>
   <div class="opts" style="margin-top:12px">
     ${numField('o-waste','Waste / spillage','waste',o.waste,'%')}
     <div class="field"><label class="fl" for="o-bag">Premix bag size</label><select class="sel" id="o-bag" data-o="bag">${CON_BAGS.map(b=>opt(b.id,b.name+' bag  ·  '+fmt(b.y/M3_FT3,2)+' ft³',o.bag)).join('')}</select></div>
-    ${numField('o-bagp','Price per bag','bagPrice',o.bagPrice,'','')}
+    ${numField('o-bagp','Price per bag','bagPrice',o.bagPrice,S.cur)}
     <div class="field"><label class="fl" for="o-rm">Ready-mix price</label><div class="inp"><input id="o-rm" inputmode="decimal" data-o="rmPrice" value="${esc(o.rmPrice)}" placeholder="optional"><select aria-label="Per" data-o="rmPer">${opt('yd³','/ yd³',o.rmPer)}${opt('m³','/ m³',o.rmPer)}</select></div></div>
     <div class="field"><label class="fl" for="o-truck">Mixer truck capacity</label><div class="inp"><input id="o-truck" inputmode="decimal" data-o="truck.v" value="${esc(o.truck.v)}"><select aria-label="Truck unit" data-o="truck.u">${opt('yd³','yd³',o.truck.u)}${opt('m³','m³',o.truck.u)}</select></div></div>
     <div class="field"><label class="fl" for="o-cur">Currency</label>${curSel()}</div>
@@ -493,15 +508,15 @@ function conOptsHTML(o){
       <div class="field wide"><label class="fl" for="o-ratio">Mix ratio (cement : sand : gravel)</label><select class="sel" id="o-ratio" data-o="ratio">${Object.entries(RATIOS).map(([k,l])=>opt(k,l,o.ratio)).join('')}</select></div>
       <div class="field"><label class="fl" for="o-cbag">Cement bag</label><select class="sel" id="o-cbag" data-o="cbag">${Object.entries(CEM_BAGS).map(([k,[l]])=>opt(k,l,o.cbag)).join('')}</select></div>
     </div>
-    <div class="out" id="mixOut"></div>
+    <div class="out idle" id="mixOut"></div>
   </details>
   <details class="more" id="rebarD"${o.rebarOpen?' open':''}><summary>Rebar grid for slabs</summary>
     <div class="opts">
-      ${lenOpt('o-sp','Bar spacing (on center)','sp',o.sp)}
-      ${lenOpt('o-cover','Edge cover','cover',o.cover)}
+      ${numField('o-sp','Bar spacing (on center)','sp.v',o.sp.v,U())}
+      ${numField('o-cover','Edge cover','cover.v',o.cover.v,U())}
       <div class="field"><label class="fl" for="o-stock">Bar length</label><select class="sel" id="o-stock" data-o="stock">${Object.entries(STOCK).map(([k,[l]])=>opt(k,l,o.stock)).join('')}</select></div>
     </div>
-    <div class="out" id="rebarOut"></div>
+    <div class="out idle" id="rebarOut"></div>
   </details>`;
 }
 
@@ -510,10 +525,11 @@ function areaCalc(a,m){
   const sh=SHAPES[m][a.shape], v={};
   for(const f of sh.fields){
     const d=a.dims[f.k];
-    if(blank(d)){ if(f.opt){v[f.k]=0;continue} return {err:'Enter all dimensions',missing:true}; }
+    if(blank(d)){ if(f.opt){v[f.k]=0;continue} return {err:`Enter the ${f.label.toLowerCase()}`,bad:f.k,missing:true}; }
     const x=fieldVal(d,f.kind);
-    if(isNaN(x)||x<0) return {err:`Check ${f.label.toLowerCase()}`,bad:f.k};
+    if(isNaN(x)||x<0) return {err:`Check the ${f.label.toLowerCase()}`,bad:f.k};
     if(!f.opt && x<=0) return {err:`${f.label} must be more than 0`,bad:f.k};
+    if(f.kind==='count' && Math.round(x)<1) return {err:`${f.label} must be at least 1`,bad:f.k};
     v[f.k]=x;
   }
   if(sh.check){const c=sh.check(v); if(c!==true) return {err:c};}
@@ -521,9 +537,20 @@ function areaCalc(a,m){
   return {vol:sh.vol(v)*q, area:sh.area?sh.area(v)*q:null, v, q};
 }
 const num=s=>{const n=parseFrac(s); return isNaN(n)?0:n};
-const pVol=m3=>S.sys==='imp'?[fmt(m3/M3_YD3),'yd³']:[fmt(m3),'m³'];
-const pMass=kg=>S.sys==='imp'?[fmt(kg/KG_TON),kg/KG_TON===1?'ton':'tons']:[fmt(kg/1000),'tonnes'];
+const toVU=m3=>S.sys==='imp'?m3/M3_YD3:m3;          // order unit: yd³ or m³
+const toCU=m3=>S.sys==='imp'?m3/M3_FT3:m3;          // measured cubic unit: ft³ or m³
+const CU=()=>S.sys==='imp'?'ft³':'m³';
+const pVol=m3=>[fmt(toVU(m3)),VU()];
+const pMass=kg=>S.sys==='imp'?[fmt(kg/KG_TON),'tons']:[fmt(kg/1000),'tonnes'];
 const money=n=>S.cur+fmt(n,n>=1000?0:2);
+
+/* equation for one area, in the user's unit */
+function areaEq(a,m,r){
+  const sh=SHAPES[m][a.shape], c={};
+  for(const f of sh.fields){ const x=r.v[f.k]; c[f.k]=f.kind==='count'?String(Math.round(x)):f.kind==='area'?fe(x/(LEN[U()]**2)):fe(x/LEN[U()]); }
+  let s=sh.eq(c,r.v); if(r.q!==1) s=`(${s}) × ${fe(r.q)}`;
+  return s;
+}
 
 function calcAgg(){
   const st=S.agg,o=st.opts; let V=0,A=0,ok=0; const per=st.areas.map(a=>{const r=areaCalc(a,'agg'); if(r.vol!=null){V+=r.vol;A+=r.area||0;ok++} return r});
@@ -535,9 +562,9 @@ function calcAgg(){
   const bags=bag.v?Vt/bag.v:kg/bag.m;
   const tv=num(o.truck.v); let loads=NaN;
   if(tv>0) loads=o.truck.u==='yd³'?Vt/(tv*M3_YD3):o.truck.u==='m³'?Vt/tv:o.truck.u==='ton'?kg/(tv*KG_TON):kg/(tv*1000);
-  const price=num(o.price); let cost=NaN;
-  if(price>0){const q={ton:kg/KG_TON,t:kg/1000,'yd³':Vt/M3_YD3,'m³':Vt,bag:Math.ceil(bags)}[o.per]; cost=price*q;}
-  return {per,V,A,Vc,Vt,kg,dens,mat,comp,waste,bag,bags,loads,cost,ok};
+  const price=num(o.price); let cost=NaN, costQty=NaN;
+  if(price>0){costQty={ton:kg/KG_TON,t:kg/1000,'yd³':Vt/M3_YD3,'m³':Vt,bag:Math.ceil(bags-1e-9)}[o.per]; cost=price*costQty;}
+  return {per,V,A,Vc,Vt,kg,dens,mat,comp,waste,bag,bags,loads,tv,price,costQty,cost,ok};
 }
 function calcCon(){
   const st=S.con,o=st.opts; let V=0,ok=0; const per=st.areas.map(a=>{const r=areaCalc(a,'con'); if(r.vol!=null){V+=r.vol;ok++} return r});
@@ -545,89 +572,112 @@ function calcCon(){
   const bag=CON_BAGS.find(b=>b.id===o.bag)||CON_BAGS[3]; const bags=Math.ceil(Vt/bag.y-1e-9);
   const tv=num(o.truck.v), cap=tv>0?(o.truck.u==='yd³'?tv*M3_YD3:tv):0; const loads=cap?Vt/cap:NaN;
   const bp=num(o.bagPrice), rp=num(o.rmPrice);
-  const bagCost=bp>0?bags*bp:NaN, rmCost=rp>0?rp*(o.rmPer==='yd³'?Vt/M3_YD3:Vt):NaN;
-  // DIY mix
+  const bagCost=bp>0?bags*bp:NaN, rmQty=o.rmPer==='yd³'?Vt/M3_YD3:Vt, rmCost=rp>0?rp*rmQty:NaN;
   const parts=o.ratio.split(':').map(Number), sum=parts[0]+parts[1]+parts[2], dry=Vt*1.54;
   const cemKg=dry*parts[0]/sum*1440, sandM3=dry*parts[1]/sum, gravM3=dry*parts[2]/sum, waterL=cemKg*.5;
   const cb=CEM_BAGS[o.cbag]||CEM_BAGS['94lb'];
   const mix={cemBags:Math.ceil(cemKg/cb[1]-1e-9),cb,sandM3,gravM3,sandKg:sandM3*1600,gravKg:gravM3*1550,waterL};
-  // rebar
-  const sp=fieldVal(o.sp,'thin'), cov=fieldVal(o.cover,'thin')||0, stock=STOCK[o.stock]||STOCK['20ft'];
+  const sp=fieldVal(o.sp,'len'), cov=fieldVal(o.cover,'len')||0, stock=STOCK[o.stock]||STOCK['20ft'];
   let rb=null;
   const slabs=st.areas.map((a,i)=>[a,per[i]]).filter(([a,r])=>a.shape==='slab'&&r.vol!=null);
   if(slabs.length && sp>0){
     let len=0,bars=0,ties=0;
     for(const [a,r] of slabs){const L=r.v.L-2*cov, W=r.v.W-2*cov; if(L<=0||W<=0) continue;
       const nA=Math.floor(W/sp+1e-9)+1, nB=Math.floor(L/sp+1e-9)+1; len+=r.q*(nA*L+nB*W); bars+=r.q*(nA+nB); ties+=r.q*nA*nB;}
-    rb={len,bars,ties,sticks:Math.ceil(len*1.1/stock[1]),stock,slabs:slabs.length};
+    if(len>0) rb={len,bars,ties,sticks:Math.ceil(len*1.1/stock[1]),stock,slabs:slabs.length};
   }
-  return {per,V,Vt,kg,waste,bag,bags,loads,cap,bagCost,rmCost,mix,rb,ok};
+  return {per,V,Vt,kg,waste,bag,bags,loads,cap,tv,bp,rp,bagCost,rmQty,rmCost,mix,rb,ok};
 }
 
 /* ---------- rendering: results ---------- */
 function areaDesc(a,m){
   const sh=SHAPES[m][a.shape];
-  const parts=sh.fields.filter(f=>!blank(a.dims[f.k])).map(f=>{const d=a.dims[f.k]; return f.kind==='count'?`${d.v} steps`:d.u==='ftin'?`${d.v||0}' ${d.v2||0}"`:`${d.v} ${d.u}`});
+  const parts=sh.fields.filter(f=>!blank(a.dims[f.k])).map(f=>{const d=a.dims[f.k]; return f.kind==='count'?`${d.v} steps`:`${d.v} ${unitLabel(f.kind)}`});
   const q=num(a.qty); return `${sh.name} ${parts.join(' × ')}${q>1?` (×${q})`:''}`;
 }
 function updateAreaOuts(m,per){
   S[m].areas.forEach((a,i)=>{
     const el=$('#out-'+a.id), r=per[i]; if(!el) return;
     document.querySelectorAll(`#${a.id} .inp`).forEach(w=>w.classList.remove('bad'));
-    if(r.vol!=null){ el.className='area-out num'; const [x,u]=pVol(r.vol); el.textContent=`= ${x} ${u}`+(r.area?`  ·  ${fmtS(S.sys==='imp'?r.area/AREA['ft²']:r.area)} ${S.sys==='imp'?'ft²':'m²'}`:''); }
+    if(!calced[m]){ el.className='area-out'; el.textContent=''; return; }
+    if(r.vol!=null){ el.className='area-out num'; el.textContent=`= ${fmt(toVU(r.vol))} ${VU()}`+(r.area?`  ·  ${fmtS(r.area/(LEN[U()]**2))} ${U()}²`:''); }
     else { el.className='area-out err'; el.textContent=r.err; if(r.bad){const w=$(`#w-f-${a.id}-${r.bad}`); if(w) w.classList.add('bad');} }
   });
 }
 function rowsHTML(rows){return `<dl class="rows">${rows.map(([k,v,c])=>`<div${c?` class="${c}"`:''}><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`}
-function actionsHTML(){
-  return `<div class="actions" id="actions"><button class="btn" data-act="copy">Copy estimate</button><button class="btn alt" data-act="saveopen">Save</button></div><div id="saveArea"></div>`;
+function eqHTML(lines){return `<div class="eqs"><h3>How it was calculated</h3><ol>${lines.map(([t,s])=>`<li><small>${t}</small>${s}</li>`).join('')}</ol></div>`}
+const actionsHTML=()=>`<div class="actions"><button class="btn" data-act="copy">Copy estimate</button><button class="btn alt" data-act="saveopen">Save</button></div><div id="saveArea"></div>`;
+function idle(label,msg){
+  $('#results').innerHTML=`<div class="readout idle"><span class="eyebrow">${label}</span><p class="ro-empty">${msg}</p></div>`;
+  $('#barVal').innerHTML=`<small>${label}</small>Ready to calculate`; $('#barBtn').textContent='Calculate';
+}
+/* shared volume equations: each area, total, conversion to yd³, allowances */
+function volLines(m,r,allow){
+  const L=[]; let total=0;
+  S[m].areas.forEach((a,i)=>{const p=r.per[i]; if(p.vol==null) return; total+=toCU(p.vol); L.push([`Area ${i+1} · ${SHAPES[m][a.shape].name}`,`${areaEq(a,m,p)} = <b>${fe(toCU(p.vol))} ${CU()}</b>`]);});
+  if(S.sys==='imp') L.push(['Convert to cubic yards',`${fe(total)} ft³ ÷ 27 = <b>${fmt(r.V/M3_YD3)} yd³</b>`]);
+  else if(r.ok>1) L.push(['Total volume',`<b>${fmt(r.V)} m³</b>`]);
+  const f=allow.filter(([p])=>p>0);
+  if(f.length) L.push(['Add '+f.map(([p,n])=>`${fe(p)}% ${n}`).join(' + '),`${fmt(toVU(r.V))} ${VU()} ${f.map(([p])=>`× ${fe(1+p/100)}`).join(' ')} = <b>${fmt(toVU(r.Vt))} ${VU()}</b>`]);
+  return L;
 }
 
 function renderAgg(){
-  const r=calcAgg(); updateAreaOuts('agg',r.per);
-  const dn=$('#densNote'); if(dn) dn.textContent=r.dens?`${fmt(r.dens/(KG_TON/M3_YD3),2)} tons/yd³  ·  ${fmt(r.dens,0)} kg/m³  ·  ${fmt(r.dens/16.018463,1)} lb/ft³`:'Enter a density to get weight';
-  if(!r.ok){$('#results').innerHTML=`<div class="readout"><span class="eyebrow">Order total</span><p class="ro-empty">Enter the dimensions of your area to see how much ${esc(r.mat.name.toLowerCase())} to order.</p></div>`; $('#barVal').innerHTML='<small>Order total</small>Enter dimensions'; return r;}
-  const [v,vu]=pVol(r.Vt), [w,wu]=pMass(r.kg), imp=S.sys==='imp';
-  const conv=[ `${fmt(r.Vt/M3_FT3,1)} ft³`, imp?`${fmt(r.Vt)} m³`:`${fmt(r.Vt/M3_YD3)} yd³`, isFinite(r.kg)?(imp?`${fmt(r.kg/KG_LB,0)} lb`:`${fmt(r.kg,0)} kg`):'', isFinite(r.kg)?(imp?`${fmt(r.kg/1000)} t`:`${fmt(r.kg/KG_TON)} US tons`):''].filter(Boolean).join('  ·  ');
-  const areaTxt=imp?`${fmtS(r.A/AREA['ft²'])} ft²`:`${fmtS(r.A)} m²`;
-  const avgD=r.A?r.V/r.A:0, avgTxt=imp?`${fmt(avgD/.0254,1)} in`:`${fmt(avgD*100,1)} cm`;
-  const rows=[['Area covered',`${areaTxt} · avg ${avgTxt} deep`],['Volume as measured',pVol(r.V).join(' ')]];
-  if(r.comp) rows.push([`+ Compaction ${fmt(r.comp,0)}%`,pVol(r.Vc-r.V).join(' ')]);
-  if(r.waste) rows.push([`+ Waste ${fmt(r.waste,0)}%`,pVol(r.Vt-r.Vc).join(' ')]);
+  const r=calcAgg(), imp=S.sys==='imp', o=S.agg.opts; updateAreaOuts('agg',r.per);
+  const dn=$('#densNote'); if(dn) dn.textContent=r.dens?`${fmt(r.dens/(KG_TON/M3_YD3),2)} tons/yd³  ·  ${fmt(r.dens/1000,2)} t/m³`:'Enter a density to get weight';
+  if(!calced.agg){ idle('Aggregate needed','Enter your measurements, then press <b>Calculate</b>.'); return r; }
+  if(!r.ok){ idle('Aggregate needed','Fill in every measurement for at least one area, then press <b>Calculate</b>.'); return r; }
+  const [v,vu]=pVol(r.Vt), [w,wu]=pMass(r.kg);
+  const conv=[`${fmt(r.Vt/M3_FT3,1)} ft³`, imp?`${fmt(r.Vt)} m³`:`${fmt(r.Vt/M3_YD3)} yd³`, isFinite(r.kg)?(imp?`${fmt(r.kg/KG_LB,0)} lb`:`${fmt(r.kg,0)} kg`):''].filter(Boolean).join('  ·  ');
+  const A=r.A/(LEN[U()]**2), avgD=r.A?r.V/r.A/LEN[U()]:0;
+  const rows=[['Area covered',`${fmtS(A)} ${U()}² · avg ${fe(avgD)} ${U()} deep`],['Volume as measured',pVol(r.V).join(' ')]];
+  if(r.comp) rows.push([`+ Compaction ${fe(r.comp)}%`,pVol(r.Vc-r.V).join(' ')]);
+  if(r.waste) rows.push([`+ Waste ${fe(r.waste)}%`,pVol(r.Vt-r.Vc).join(' ')]);
   rows.push(['Order',`${v} ${vu}`,'tot']);
   const nb=Math.ceil(r.bags-1e-9);
-  $('#results').innerHTML=`<div class="readout">
-    <div><span class="eyebrow">Order total · ${esc(r.mat.name)}</span></div>
-    <div class="hero"><div><span class="big">${v}</span><span class="u">${vu}</span></div>${isFinite(r.kg)?`<div><span class="big two">${w}</span><span class="u">${wu}</span></div>`:''}</div>
+  // equations
+  const E=volLines('agg',r,[[r.comp,'compaction'],[r.waste,'waste']]);
+  if(isFinite(r.kg)) E.push(['Weight',imp?`${fmt(r.Vt/M3_YD3)} yd³ × ${fmt(r.dens/(KG_TON/M3_YD3))} tons/yd³ = <b>${fmt(r.kg/KG_TON)} tons</b>`:`${fmt(r.Vt)} m³ × ${fmt(r.dens/1000)} t/m³ = <b>${fmt(r.kg/1000)} tonnes</b>`]);
+  if(isFinite(nb)) E.push(['Bags',r.bag.v?(imp?`${fmt(r.Vt/M3_FT3,1)} ft³ ÷ ${fe(r.bag.v/M3_FT3)} ft³ per bag = <b>${nb.toLocaleString('en-US')} bags</b>`:`${fmt(r.Vt,3)} m³ ÷ ${fe(r.bag.v)} m³ per bag = <b>${nb.toLocaleString('en-US')} bags</b>`)
+    :(imp?`${fmt(r.kg/KG_LB,0)} lb ÷ ${fe(r.bag.m/KG_LB)} lb per bag = <b>${nb.toLocaleString('en-US')} bags</b>`:`${fmt(r.kg,0)} kg ÷ ${fe(r.bag.m)} kg per bag = <b>${nb.toLocaleString('en-US')} bags</b>`)]);
+  const tu={'yd³':'yd³','m³':'m³',ton:'tons',t:'tonnes'}[o.truck.u];
+  if(isFinite(r.loads)){const q={'yd³':r.Vt/M3_YD3,'m³':r.Vt,ton:r.kg/KG_TON,t:r.kg/1000}[o.truck.u]; E.push(['Truckloads',`${fmt(q)} ${tu} ÷ ${fe(r.tv)} ${tu} per truck = ${fmt(r.loads)} → <b>${Math.max(1,Math.ceil(r.loads-1e-9))}</b>`]);}
+  const perL={ton:'US ton',t:'tonne',bag:'bag'}[o.per]||o.per;
+  if(isFinite(r.cost)) E.push(['Cost',`${fe(r.costQty)} × ${S.cur}${fe(r.price)} per ${perL} = <b>${money(r.cost)}</b>`]);
+  $('#results').innerHTML=`<div class="readout fresh">
+    <span class="eyebrow">Aggregate needed · ${esc(r.mat.name)}</span>
+    <div class="hero"><div class="line"><span class="big">${v}</span><span class="u">${imp?'cubic yards':'cubic meters'}</span></div>${isFinite(r.kg)?`<div class="line"><span class="big2">${w}</span><span class="u">${wu}</span></div>`:''}</div>
     <div class="conv">${conv}</div>
     ${rowsHTML(rows)}
     <div class="tiles3">
       <div class="tl"><div class="k">Bags</div><div class="v">${isFinite(nb)?nb.toLocaleString('en-US'):'–'}</div><div class="s">${esc(r.bag.name)}</div></div>
-      <div class="tl"><div class="k">Truckloads</div><div class="v">${isFinite(r.loads)?Math.max(1,Math.ceil(r.loads-1e-9)):'–'}</div><div class="s">${isFinite(r.loads)?`${fmt(r.loads,1)} loads of ${esc(S.agg.opts.truck.v)} ${r.loads&&S.agg.opts.truck.u==='ton'?'US tons':S.agg.opts.truck.u==='t'?'tonnes':esc(S.agg.opts.truck.u)}`:'Set truck capacity'}</div></div>
-      <div class="tl full${isFinite(r.cost)?'':' muted'}"><div class="k">Estimated cost</div><div class="v">${isFinite(r.cost)?money(r.cost):'Add a price to see cost'}</div>${isFinite(r.cost)?`<div class="s">at ${S.cur}${esc(S.agg.opts.price)} per ${{ton:'US ton',t:'tonne',bag:'bag'}[S.agg.opts.per]||S.agg.opts.per}</div>`:''}</div>
+      <div class="tl"><div class="k">Truckloads</div><div class="v">${isFinite(r.loads)?Math.max(1,Math.ceil(r.loads-1e-9)):'–'}</div><div class="s">${isFinite(r.loads)?`${fe(r.tv)} ${tu} trucks`:'Set truck capacity'}</div></div>
+      <div class="tl full${isFinite(r.cost)?'':' muted'}"><div class="k">Estimated cost</div><div class="v">${isFinite(r.cost)?money(r.cost):'Add a price below to see cost'}</div>${isFinite(r.cost)?`<div class="s">at ${S.cur}${esc(o.price)} per ${perL}</div>`:''}</div>
     </div>
+    ${eqHTML(E)}
     ${actionsHTML()}
     <p class="fine">Densities are typical values. Moisture and grading change weight, so check with your supplier.</p>
   </div>`;
-  $('#barVal').innerHTML=`<small>Order total</small>${v} ${vu}${isFinite(r.kg)?`  ·  ${w} ${wu}`:''}`;
+  $('#barVal').innerHTML=`<small>Aggregate needed</small>${v} ${vu}${isFinite(r.kg)?`  ·  ${w} ${wu}`:''}`; $('#barBtn').textContent='Details ↓';
   return r;
 }
 function renderCon(){
-  const r=calcCon(); updateAreaOuts('con',r.per); const imp=S.sys==='imp', o=S.con.opts;
-  // mix + rebar mini outputs
-  const mo=$('#mixOut');
-  if(mo) mo.innerHTML=r.ok?`<div><b>${r.mix.cemBags}</b><span>cement · ${r.mix.cb[0]}s</span></div>
-    <div><b>${imp?fmt(r.mix.sandM3/M3_YD3):fmt(r.mix.sandM3)}</b><span>${imp?'yd³':'m³'} sand · ${imp?fmt(r.mix.sandKg/KG_TON)+' tons':fmt(r.mix.sandKg/1000)+' t'}</span></div>
-    <div><b>${imp?fmt(r.mix.gravM3/M3_YD3):fmt(r.mix.gravM3)}</b><span>${imp?'yd³':'m³'} gravel · ${imp?fmt(r.mix.gravKg/KG_TON)+' tons':fmt(r.mix.gravKg/1000)+' t'}</span></div>
-    <div><b>${imp?fmt(r.mix.waterL/3.78541,0):fmt(r.mix.waterL,0)}</b><span>${imp?'gallons':'litres'} water (approx.)</span></div>
-    <p>Based on ${pVol(r.Vt).join(' ')} wet volume × 1.54 for dry materials and a 0.5 water-cement ratio. Add water gradually.</p>`:'<p>Enter dimensions above first.</p>';
-  const ro=$('#rebarOut');
-  if(ro) ro.innerHTML=!r.rb?`<p>${S.con.areas.some(a=>a.shape==='slab')?'Enter slab dimensions and a bar spacing.':'Add a Slab area to estimate rebar.'}</p>`:
-    `<div><b>${r.rb.sticks}</b><span>${r.rb.stock[0]}</span></div><div><b>${imp?fmt(r.rb.len/.3048,0):fmt(r.rb.len,0)}</b><span>${imp?'ft':'m'} of bar in the grid</span></div><div><b>${r.rb.bars}</b><span>bar runs</span></div><div><b>${r.rb.ties.toLocaleString('en-US')}</b><span>tie points</span></div><p>Covers ${r.rb.slabs} slab area${r.rb.slabs>1?'s':''}. Bar count includes 10% for laps and offcuts.</p>`;
-  if(!r.ok){$('#results').innerHTML=`<div class="readout"><span class="eyebrow">Concrete needed</span><p class="ro-empty">Enter the dimensions of your pour to see volume, bags and trucks.</p></div>`; $('#barVal').innerHTML='<small>Concrete needed</small>Enter dimensions'; return r;}
+  const r=calcCon(), imp=S.sys==='imp', o=S.con.opts; updateAreaOuts('con',r.per);
+  const mo=$('#mixOut'), ro=$('#rebarOut'), ready=calced.con&&r.ok;
+  if(mo){ mo.className='out'+(ready?'':' idle');
+    mo.innerHTML=ready?`<div><b>${r.mix.cemBags}</b><span>cement · ${r.mix.cb[0]}s</span></div>
+    <div><b>${fmt(toVU(r.mix.sandM3))}</b><span>${VU()} sand · ${pMass(r.mix.sandKg).join(' ')}</span></div>
+    <div><b>${fmt(toVU(r.mix.gravM3))}</b><span>${VU()} gravel · ${pMass(r.mix.gravKg).join(' ')}</span></div>
+    <div><b>${imp?fmt(r.mix.waterL/3.78541,0):fmt(r.mix.waterL,0)}</b><span>${imp?'gallons':'liters'} water (approx.)</span></div>
+    <p>${pVol(r.Vt).join(' ')} wet volume × 1.54 for dry materials, split ${o.ratio}. Water at a 0.5 water-cement ratio; add it gradually.</p>`:'<p>Press Calculate to see cement, sand, gravel and water.</p>'; }
+  if(ro){ const ok=ready&&r.rb; ro.className='out'+(ok?'':' idle');
+    ro.innerHTML=!ready?'<p>Press Calculate to see the rebar for your slabs.</p>':!r.rb?`<p>${S.con.areas.some(a=>a.shape==='slab')?'Enter slab measurements and a bar spacing.':'Add a Slab area to estimate rebar.'}</p>`:
+    `<div><b>${r.rb.sticks}</b><span>${r.rb.stock[0]}</span></div><div><b>${fmt(r.rb.len/LEN[U()],0)}</b><span>${U()} of bar in the grid</span></div><div><b>${r.rb.bars}</b><span>bar runs</span></div><div><b>${r.rb.ties.toLocaleString('en-US')}</b><span>tie points</span></div><p>Covers ${r.rb.slabs} slab area${r.rb.slabs>1?'s':''}. Bar count includes 10% for laps and offcuts.</p>`; }
+  if(!calced.con){ idle('Concrete needed','Enter your measurements, then press <b>Calculate</b>.'); return r; }
+  if(!r.ok){ idle('Concrete needed','Fill in every measurement for at least one area, then press <b>Calculate</b>.'); return r; }
   const [v,vu]=pVol(r.Vt);
   const conv=[`${fmt(r.Vt/M3_FT3,1)} ft³`, imp?`${fmt(r.Vt)} m³`:`${fmt(r.Vt/M3_YD3)} yd³`, imp?`${fmt(r.kg/KG_LB,0)} lb`:`${fmt(r.kg,0)} kg`].join('  ·  ');
-  const rows=[['Volume as measured',pVol(r.V).join(' ')]]; if(r.waste) rows.push([`+ Waste ${fmt(r.waste,0)}%`,pVol(r.Vt-r.V).join(' ')]); rows.push(['Order',`${v} ${vu}`,'tot']);
+  const rows=[['Volume as measured',pVol(r.V).join(' ')]]; if(r.waste) rows.push([`+ Waste ${fe(r.waste)}%`,pVol(r.Vt-r.V).join(' ')]); rows.push(['Order',`${v} ${vu}`,'tot']);
   const sizes=CON_BAGS.filter(b=>imp?b.id.startsWith('lb'):b.id.startsWith('kg'));
   const yd3=r.Vt/M3_YD3;
   let advice;
@@ -635,139 +685,151 @@ function renderCon(){
   else if(yd3<=2) advice=`<b>Either works.</b> ${r.bags} bags is a long day of mixing. A small ready-mix load may carry a short-load fee.`;
   else advice=`<b>Order ready-mix.</b> ${r.bags.toLocaleString('en-US')} bags is too much to mix by hand.${r.Vt<r.cap?' Ask about short-load fees for a part truck.':''}`;
   if(isFinite(r.bagCost)&&isFinite(r.rmCost)){const d=r.bagCost-r.rmCost; advice+=` Ready-mix is ${money(Math.abs(d))} ${d>0?'cheaper':'more expensive'} than bags at your prices.`}
-  $('#results').innerHTML=`<div class="readout">
+  const E=volLines('con',r,[[r.waste,'waste']]);
+  E.push(['Bags',imp?`${fmt(r.Vt/M3_FT3,1)} ft³ ÷ ${fe(r.bag.y/M3_FT3)} ft³ per ${r.bag.name} bag = <b>${r.bags.toLocaleString('en-US')} bags</b>`:`${fmt(r.Vt,3)} m³ ÷ ${fe(r.bag.y)} m³ per ${r.bag.name} bag = <b>${r.bags.toLocaleString('en-US')} bags</b>`]);
+  if(isFinite(r.loads)) E.push(['Ready-mix trucks',`${fmt(o.truck.u==='yd³'?r.Vt/M3_YD3:r.Vt)} ${o.truck.u} ÷ ${fe(r.tv)} ${o.truck.u} per truck = ${fmt(r.loads)} → <b>${Math.max(1,Math.ceil(r.loads-1e-9))}</b>`]);
+  E.push(['Weight',imp?`${fmt(r.Vt/M3_FT3,1)} ft³ × 149.8 lb/ft³ =<b>${fmt(r.kg/KG_TON)} tons</b>`:`${fmt(r.Vt)} m³ × 2,400 kg/m³ = <b>${fmt(r.kg/1000)} tonnes</b>`]);
+  if(isFinite(r.bagCost)) E.push(['Cost · bags',`${r.bags} × ${S.cur}${fe(r.bp)} = <b>${money(r.bagCost)}</b>`]);
+  if(isFinite(r.rmCost)) E.push(['Cost · ready-mix',`${fmt(r.rmQty)} ${o.rmPer} × ${S.cur}${fe(r.rp)} = <b>${money(r.rmCost)}</b>`]);
+  $('#results').innerHTML=`<div class="readout fresh">
     <span class="eyebrow">Concrete needed</span>
-    <div class="hero"><div><span class="big">${v}</span><span class="u">${vu}</span></div><div><span class="big two">${r.bags.toLocaleString('en-US')}</span><span class="u">× ${esc(r.bag.name)} bags</span></div></div>
+    <div class="hero"><div class="line"><span class="big">${v}</span><span class="u">${imp?'cubic yards':'cubic meters'}</span></div><div class="line"><span class="big2">${r.bags.toLocaleString('en-US')}</span><span class="u">× ${esc(r.bag.name)} bags</span></div></div>
     <div class="conv">${conv}</div>
     ${rowsHTML(rows)}
     <div class="tiles3">
       <div class="tl full"><div class="k">Premix bags</div><div class="bagtable">${sizes.map(b=>`<div class="${b.id===r.bag.id?'on':''}"><b>${Math.ceil(r.Vt/b.y-1e-9).toLocaleString('en-US')}</b><span>${b.name}</span></div>`).join('')}</div></div>
-      <div class="tl"><div class="k">Ready-mix trucks</div><div class="v">${isFinite(r.loads)?Math.max(1,Math.ceil(r.loads-1e-9)):'–'}</div><div class="s">${isFinite(r.loads)?`${fmt(r.loads,2)} × ${esc(o.truck.v)} ${esc(o.truck.u)}`:'Set capacity'}</div></div>
-      <div class="tl"><div class="k">Weight</div><div class="v">${pMass(r.kg).join(' ')}</div><div class="s">at ${imp?'≈150 lb/ft³':'≈2,400 kg/m³'}</div></div>
-      <div class="tl${isFinite(r.bagCost)?'':' muted'}"><div class="k">Cost · bags</div><div class="v">${isFinite(r.bagCost)?money(r.bagCost):'Add bag price'}</div></div>
-      <div class="tl${isFinite(r.rmCost)?'':' muted'}"><div class="k">Cost · ready-mix</div><div class="v">${isFinite(r.rmCost)?money(r.rmCost):'Add price'}</div></div>
+      <div class="tl"><div class="k">Ready-mix trucks</div><div class="v">${isFinite(r.loads)?Math.max(1,Math.ceil(r.loads-1e-9)):'–'}</div><div class="s">${isFinite(r.loads)?`${fe(r.tv)} ${esc(o.truck.u)} trucks`:'Set capacity'}</div></div>
+      <div class="tl"><div class="k">Weight</div><div class="v">${pMass(r.kg).join(' ')}</div></div>
+      <div class="tl${isFinite(r.bagCost)?'':' muted'}"><div class="k">Cost · bags</div><div class="v">${isFinite(r.bagCost)?money(r.bagCost):'Add bag price below'}</div></div>
+      <div class="tl${isFinite(r.rmCost)?'':' muted'}"><div class="k">Cost · ready-mix</div><div class="v">${isFinite(r.rmCost)?money(r.rmCost):'Add price below'}</div></div>
     </div>
     <div class="advice">${advice}</div>
+    ${eqHTML(E)}
     ${actionsHTML()}
   </div>`;
-  $('#barVal').innerHTML=`<small>Concrete needed</small>${v} ${vu}  ·  ${r.bags.toLocaleString('en-US')} bags`;
+  $('#barVal').innerHTML=`<small>Concrete needed</small>${v} ${vu}  ·  ${r.bags.toLocaleString('en-US')} bags`; $('#barBtn').textContent='Details ↓';
   return r;
 }
 let last=null;
-function update(){ if(!S.mode) return; last=S.mode==='agg'?renderAgg():renderCon(); save(); }
+function update(){ if(!S.mode) return; last=S.mode==='agg'?renderAgg():renderCon(); const ro=$('#results .readout.fresh'); if(ro&&!update.flash) ro.classList.remove('fresh'); update.flash=false; save(); }
 function renderAreas(){ const m=S.mode; $('#areas').innerHTML=S[m].areas.map((a,i)=>areaHTML(a,i,m)).join(''); }
 function renderOpts(){ $('#optsCard').innerHTML=S.mode==='agg'?aggOptsHTML(S.agg.opts):conOptsHTML(S.con.opts); }
 function renderCalc(){
   const m=S.mode; $('#calc').className='screen mode-calc mode-'+m;
   $('#calcTitle').textContent=m==='agg'?'Aggregate':'Concrete';
+  $('#unitNote').textContent=S.sys==='imp'?'All measurements in feet':'All measurements in meters';
   disarm(); renderAreas(); renderOpts(); update();
 }
 function syncSys(){ document.querySelectorAll('[data-act="sys"]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.sys))); }
+function doCalculate(){
+  const m=S.mode; calced[m]=true; update.flash=true; update();
+  if(!last.ok){ const firstBad=document.querySelector('.inp.bad input'); if(firstBad) firstBad.focus(); toast('Fill in the highlighted measurement'); return; }
+  const skipped=last.per.map((p,i)=>p.vol==null?i+1:0).filter(Boolean);
+  if(skipped.length) toast(`Area ${skipped.join(', ')} left out: measurement missing`);
+  if(!matchMedia('(min-width:920px)').matches) $('#results').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
 
 /* ---------- copy / save ---------- */
 function estimateText(){
-  const m=S.mode, r=last; if(!r||!r.ok) return '';
-  const L=[];
+  const m=S.mode, r=last; if(!r||!r.ok||!calced[m]) return '';
+  const L=[], imp=S.sys==='imp';
+  const vol=m3=>imp?`${fmt(m3/M3_YD3)} cubic yards`:`${fmt(m3)} cubic meters`;
   if(m==='agg'){
     L.push(`AGGREGATE ESTIMATE · ${r.mat.name}`);
-    S.agg.areas.forEach((a,i)=>{const p=r.per[i]; if(p.vol!=null) L.push(`Area ${i+1}: ${areaDesc(a,'agg')} = ${pVol(p.vol).join(' ')}`)});
+    S.agg.areas.forEach((a,i)=>{const p=r.per[i]; if(p.vol!=null) L.push(`Area ${i+1}: ${areaDesc(a,'agg')} = ${vol(p.vol)}`)});
     L.push(`Compaction ${r.comp}% · Waste ${r.waste}%`);
-    L.push(`ORDER: ${pVol(r.Vt).join(' ')} (${fmt(r.Vt/M3_FT3,1)} ft³ / ${fmt(r.Vt)} m³)`);
-    if(isFinite(r.kg)) L.push(`Weight: ${fmt(r.kg/KG_TON)} US tons / ${fmt(r.kg/1000)} tonnes`);
+    L.push(`ORDER: ${vol(r.Vt)}`);
+    if(isFinite(r.kg)) L.push(`Weight: ${pMass(r.kg).join(' ')}`);
     L.push(`Bags: ${Math.ceil(r.bags-1e-9)} × ${r.bag.name}`);
     if(isFinite(r.loads)) L.push(`Truckloads: ${Math.max(1,Math.ceil(r.loads-1e-9))}`);
     if(isFinite(r.cost)) L.push(`Estimated cost: ${money(r.cost)}`);
   } else {
     L.push('CONCRETE ESTIMATE');
-    S.con.areas.forEach((a,i)=>{const p=r.per[i]; if(p.vol!=null) L.push(`Area ${i+1}: ${areaDesc(a,'con')} = ${pVol(p.vol).join(' ')}`)});
+    S.con.areas.forEach((a,i)=>{const p=r.per[i]; if(p.vol!=null) L.push(`Area ${i+1}: ${areaDesc(a,'con')} = ${vol(p.vol)}`)});
     L.push(`Waste ${r.waste}%`);
-    L.push(`ORDER: ${fmt(r.Vt/M3_YD3)} yd³ / ${fmt(r.Vt)} m³ (${fmt(r.Vt/M3_FT3,1)} ft³)`);
+    L.push(`ORDER: ${vol(r.Vt)}`);
     L.push(`Premix: ${r.bags} × ${r.bag.name} bags`);
     if(isFinite(r.loads)) L.push(`Ready-mix: ${Math.max(1,Math.ceil(r.loads-1e-9))} truck(s)`);
     if(isFinite(r.bagCost)) L.push(`Cost (bags): ${money(r.bagCost)}`);
     if(isFinite(r.rmCost)) L.push(`Cost (ready-mix): ${money(r.rmCost)}`);
-    L.push(`DIY ${S.con.opts.ratio}: ${r.mix.cemBags} × ${r.mix.cb[0]} cement, ${fmt(r.mix.sandM3)} m³ sand, ${fmt(r.mix.gravM3)} m³ gravel`);
+    L.push(`Mix it yourself ${S.con.opts.ratio}: ${r.mix.cemBags} × ${r.mix.cb[0]} cement, ${fmt(toVU(r.mix.sandM3))} ${VU()} sand, ${fmt(toVU(r.mix.gravM3))} ${VU()} gravel`);
     if(r.rb) L.push(`Rebar: ${r.rb.sticks} × ${r.rb.stock[0]}`);
   }
   return L.join('\n');
 }
-function toast(t){const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('show'),1800);}
+function toast(t){const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('show'),2000);}
 function renderSaved(){
-  const list=LS.get('acc_saved',[]), el=$('#savedList');
+  const list=LS.get(SKEY,[]), el=$('#savedList');
   el.innerHTML=list.length?list.map(s=>`<div class="saved"><span class="pill ${s.mode}">${s.mode==='agg'?'Aggregate':'Concrete'}</span><button class="open" data-act="load" data-id="${s.id}"><b>${esc(s.name)}</b><small>${esc(s.summary)} · ${new Date(s.date).toLocaleDateString()}</small></button><button class="mini" data-act="del" data-id="${s.id}">Delete</button></div>`).join('')
     :'<p class="empty">Estimates you save from a calculator appear here, so you can reopen them on site.</p>';
 }
 
-/* ---------- reset arm ---------- */
 let armT; function disarm(){const b=$('#resetBtn'); b.classList.remove('armed'); b.textContent='Clear'; clearTimeout(armT);}
 
 /* ---------- events ---------- */
 document.addEventListener('input',onField); document.addEventListener('change',onField);
 function setPath(obj,path,val){const ks=path.split('.'); let o=obj; while(ks.length>1) o=o[ks.shift()]; o[ks[0]]=val;}
-function getPath(obj,path){return path.split('.').reduce((o,k)=>o[k],obj)}
 function onField(e){
   const t=e.target, isSel=t.tagName==='SELECT'; if(isSel&&e.type==='input') return;
   if(!S.mode) return;
   const st=S[S.mode];
-  if(t.dataset.a){
-    const a=st.areas.find(x=>x.id===t.dataset.a); if(!a) return;
-    const f=a.dims[t.dataset.k], def=SHAPES[S.mode][a.shape].fields.find(x=>x.k===t.dataset.k);
-    if(t.dataset.p==='u'){
-      const was=f.u, m=fieldVal(f,def.kind); f.u=t.value;
-      if(!isNaN(m)){ if(f.u==='ftin'){let ft=Math.floor(m/.3048+1e-9), inch=Math.round((m-ft*.3048)/.0254*100)/100; if(inch>=12){ft++;inch-=12} f.v=String(ft); f.v2=inch?String(inch):'';}
-        else {f.v=def.kind==='area'?r5(m/AREA[f.u]):r5(m/LEN[f.u]); f.v2='';} }
-      else if(was==='ftin'){f.v2='';}
-      const scroll=window.scrollY; const el=$('#'+a.id); const i=st.areas.indexOf(a);
-      el.outerHTML=areaHTML(a,i,S.mode); window.scrollTo(0,scroll); $('#'+`f-${a.id}-${def.k}`)?.focus(); update(); return;
-    }
-    f[t.dataset.p]=t.value; update(); return;
-  }
-  if(t.dataset.q){const a=st.areas.find(x=>x.id===t.dataset.q); if(a){a.qty=t.value; update();} return;}
-  if(t.dataset.g==='cur'){S.cur=t.value; update(); return;}
+  if(t.dataset.a){ const a=st.areas.find(x=>x.id===t.dataset.a); if(!a) return; a.dims[t.dataset.k].v=t.value; update(); return; }
+  if(t.dataset.q){ const a=st.areas.find(x=>x.id===t.dataset.q); if(a){a.qty=t.value; update();} return; }
+  if(t.dataset.g==='cur'){ S.cur=t.value; if(S.mode==='con'){ const p=$('#o-bagp'); const sep=p&&p.parentNode.querySelector('.sep'); if(sep) sep.textContent=S.cur; } update(); return; }
   if(t.dataset.o){
-    const p=t.dataset.o;
-    if(t.dataset.conv){ // length option unit change: convert value
-      const base=p.replace(/\.u$/,''), f=getPath(st.opts,base), m=fieldVal(f,'thin'); f.u=t.value; if(!isNaN(m)) f.v=r5(m/LEN[f.u]);
-      renderOpts(); update(); return;
-    }
-    setPath(st.opts,p,t.value);
-    if(p==='mat'&&e.type==='change'){const mat=MATS.find(m=>m.id===t.value); if(mat&&mat.id!=='custom') st.opts.comp=String(mat.c); renderOpts();}
+    const p=t.dataset.o; setPath(st.opts,p,t.value);
+    if(p==='mat'){ const mat=MATS.find(m=>m.id===t.value); if(mat&&mat.id!=='custom') st.opts.comp=String(mat.c); renderOpts(); }
     update();
   }
 }
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&S.mode&&e.target.tagName==='INPUT'&&!e.target.closest('.saverow')){ e.preventDefault(); doCalculate(); } });
 document.addEventListener('toggle',e=>{ if(S.mode==='con'&&(e.target.id==='mixD'||e.target.id==='rebarD')){ S.con.opts[e.target.id==='mixD'?'mixOpen':'rebarOpen']=e.target.open; save(); } },true);
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]'); if(!b) return; const act=b.dataset.act, st=S.mode&&S[S.mode];
-  if(act==='go'){ location.hash=b.dataset.v?b.dataset.v:''; if(!b.dataset.v) route(); return; }
-  if(act==='sys'){ S.sys=b.dataset.v; syncSys(); save(); if(S.mode) update(); return; }
-  if(act==='add'){ const prev=st.areas[st.areas.length-1]; const a=newArea(S.mode,prev?prev.shape:(S.mode==='agg'?'rect':'slab'),S.sys); if(prev){for(const k in a.dims) if(prev.dims[k]) a.dims[k].u=prev.dims[k].u;} st.areas.push(a); renderAreas(); update(); $('#f-'+a.id+'-'+Object.keys(a.dims)[0])?.focus(); return; }
+  if(act==='go'){ if(b.dataset.v){ location.hash=b.dataset.v; } else { try{ history.replaceState(null,'',location.pathname+location.search); }catch(err){ location.hash=''; } route(); } return; }
+  if(act==='sys'){ if(S.sys===b.dataset.v) return; const from=U(); S.sys=b.dataset.v; convertAll(from,U());
+    const cb=S.con.opts.bag; if(S.sys==='met'&&cb.startsWith('lb')) S.con.opts.bag='kg25'; if(S.sys==='imp'&&cb.startsWith('kg')) S.con.opts.bag='lb80'; syncSys(); save(); if(S.mode) renderCalc(); toast(S.sys==='imp'?'Measurements in feet · results in cubic yards':'Measurements in meters · results in cubic meters'); return; }
+  if(act==='calc'){ doCalculate(); return; }
+  if(act==='barbtn'){ if(calced[S.mode]&&last&&last.ok) $('#results').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); else doCalculate(); return; }
+  if(act==='add'){ const prev=st.areas[st.areas.length-1]; const a=newArea(S.mode,prev?prev.shape:(S.mode==='agg'?'rect':'slab')); st.areas.push(a); renderAreas(); update(); $('#f-'+a.id+'-'+Object.keys(a.dims)[0])?.focus(); return; }
   if(act==='rm'){ st.areas=st.areas.filter(a=>a.id!==b.dataset.id); renderAreas(); update(); toast('Area removed'); return; }
   if(act==='dup'){ const i=st.areas.findIndex(a=>a.id===b.dataset.id); const c=JSON.parse(JSON.stringify(st.areas[i])); c.id='a'+(++uid); st.areas.splice(i+1,0,c); renderAreas(); update(); return; }
-  if(act==='shape'){ const i=st.areas.findIndex(a=>a.id===b.dataset.id); const old=st.areas[i]; if(old.shape===b.dataset.s) return; st.areas[i]=newArea(S.mode,b.dataset.s,S.sys,{},old); st.areas[i].id=old.id; st.areas[i].shape=b.dataset.s; const el=$('#'+old.id); el.outerHTML=areaHTML(st.areas[i],i,S.mode); renderOpts(); update(); return; }
-  if(act==='q'){ const a=st.areas.find(x=>x.id===b.dataset.id); let q=num(a.qty)||0; q=Math.max(1,Math.round(q)+Number(b.dataset.d)); a.qty=String(q); $('#q-'+a.id).value=a.qty; update(); return; }
-  if(act==='details'){ $('#results').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); return; }
+  if(act==='shape'){ const i=st.areas.findIndex(a=>a.id===b.dataset.id); const old=st.areas[i]; if(!old||old.shape===b.dataset.s) return; const na=newArea(S.mode,b.dataset.s,{},old); na.id=old.id; st.areas[i]=na; $('#'+old.id).outerHTML=areaHTML(na,i,S.mode); update(); return; }
+  if(act==='q'){ const a=st.areas.find(x=>x.id===b.dataset.id); if(!a) return; let q=num(a.qty)||0; q=Math.max(1,Math.round(q)+Number(b.dataset.d)); a.qty=String(q); $('#q-'+a.id).value=a.qty; update(); return; }
   if(act==='reset'){ if(!b.classList.contains('armed')){b.classList.add('armed'); b.textContent='Tap again to clear'; armT=setTimeout(disarm,3000); return;}
-    const d=defaults(S.mode,S.sys); d.areas=[newArea(S.mode,S.mode==='agg'?'rect':'slab',S.sys)]; if(S.mode==='agg') d.opts.mat=st.opts.mat; S[S.mode]=d; renderCalc(); toast('Cleared'); return; }
+    const d=defaults(S.mode,S.sys); d.areas=[newArea(S.mode,S.mode==='agg'?'rect':'slab')]; if(S.mode==='agg') d.opts.mat=st.opts.mat; S[S.mode]=d; calced[S.mode]=false; renderCalc(); toast('Cleared'); return; }
   if(act==='copy'){ const txt=estimateText(); if(!txt) return;
     const fallback=()=>{$('#saveArea').innerHTML=`<textarea class="copybox" id="copyBox" readonly aria-label="Estimate text">${esc(txt)}</textarea><p class="fine">Select the text above and copy it.</p>`; const ta=$('#copyBox'); ta.focus(); ta.select();};
     try{ navigator.clipboard.writeText(txt).then(()=>toast('Estimate copied'),fallback);}catch(err){fallback();} return; }
   if(act==='saveopen'){ const def=(S.mode==='agg'?last.mat.name:'Concrete pour')+' · '+new Date().toLocaleDateString(); $('#saveArea').innerHTML=`<div class="saverow"><input id="saveName" value="${esc(def)}" aria-label="Estimate name"><button class="btn" data-act="savedo">Save</button></div>`; const i=$('#saveName'); i.focus(); i.select(); return; }
-  if(act==='savedo'){ const name=($('#saveName').value||'').trim()||'Estimate'; const list=LS.get('acc_saved',[]);
-    const r=last, summary=S.mode==='agg'?`${pVol(r.Vt).join(' ')} · ${pMass(r.kg).join(' ')}`:`${pVol(r.Vt).join(' ')} · ${r.bags} bags`;
-    list.unshift({id:'s'+Date.now(),name,mode:S.mode,date:Date.now(),summary,data:JSON.parse(JSON.stringify(st))}); LS.set('acc_saved',list.slice(0,50));
+  if(act==='savedo'){ const name=($('#saveName').value||'').trim()||'Estimate'; const list=LS.get(SKEY,[]);
+    const r=last, summary=S.mode==='agg'?`${pVol(r.Vt).join(' ')}${isFinite(r.kg)?' · '+pMass(r.kg).join(' '):''}`:`${pVol(r.Vt).join(' ')} · ${r.bags} bags`;
+    list.unshift({id:'s'+Date.now(),name,mode:S.mode,sys:S.sys,date:Date.now(),summary,data:JSON.parse(JSON.stringify(st))}); LS.set(SKEY,list.slice(0,50));
     $('#saveArea').innerHTML=''; toast('Saved to your estimates'); return; }
-  if(act==='load'){ const s=LS.get('acc_saved',[]).find(x=>x.id===b.dataset.id); if(!s) return; S[s.mode]=JSON.parse(JSON.stringify(s.data)); save(); location.hash=s.mode==='agg'?'aggregate':'concrete'; return; }
+  if(act==='load'){ const s=LS.get(SKEY,[]).find(x=>x.id===b.dataset.id); if(!s) return;
+    if(s.sys&&s.sys!==S.sys){ const from=U(); S.sys=s.sys; convertOther(from,U(),s.mode==='agg'?'con':'agg'); syncSys(); }
+    S[s.mode]=JSON.parse(JSON.stringify(s.data));
+    calced[s.mode]=true; save(); location.hash=s.mode==='agg'?'aggregate':'concrete'; return; }
   if(act==='del'){ if(b.dataset.armed!=='1'){b.dataset.armed='1'; b.textContent='Confirm delete'; b.style.color='var(--err)'; setTimeout(()=>{if(b.isConnected){b.dataset.armed=''; b.textContent='Delete'; b.style.color='';}},3000); return;}
-    LS.set('acc_saved',LS.get('acc_saved',[]).filter(x=>x.id!==b.dataset.id)); renderSaved(); toast('Deleted'); return; }
+    LS.set(SKEY,LS.get(SKEY,[]).filter(x=>x.id!==b.dataset.id)); renderSaved(); toast('Deleted'); return; }
 });
+function convertOther(from,to,m){
+  // remembers the value typed before a switch, so switching back restores it exactly (no rounding drift)
+  const k=LEN[from]/LEN[to], conv=(f,p)=>{
+    if(f.alt&&f.alt.u===to&&f.alt.was===f.v){ const back=f.alt.v; f.alt={u:from,v:f.v,was:back}; f.v=back; return; }
+    const n=parseFrac(f.v); if(isNaN(n)){ delete f.alt; return; }
+    const nv=r3(n*Math.pow(k,p)); f.alt={u:from,v:f.v,was:nv}; f.v=nv; };
+  for(const a of S[m].areas) for(const f of SHAPES[m][a.shape].fields){ if(f.kind!=='count') conv(a.dims[f.k],f.kind==='area'?2:1); }
+  if(m==='con'){ conv(S.con.opts.sp,1); conv(S.con.opts.cover,1); }
+}
 
 /* ---------- routing ---------- */
 function route(){
   const h=location.hash.replace('#','');
   const m=h==='aggregate'?'agg':h==='concrete'?'con':null;
   S.mode=m; $('#home').hidden=!!m; $('#calc').hidden=!m;
-  if(m){ renderCalc(); window.scrollTo(0,0); } else { renderSaved(); drawTex(); }
+  if(m){ renderCalc(); window.scrollTo(0,0); } else { calced.agg=false; calced.con=false; renderSaved(); drawTex(); }
 }
 window.addEventListener('hashchange',route);
 
@@ -782,12 +844,11 @@ function drawTex(){
     if(c.dataset.tex==='agg'){
       const R=rng(7), pal=dark?['#3B342B','#4A4136','#2F2A24','#5A4E3F','#6B5535']:['#D9CFC0','#C7B9A5','#B5A58E','#E3DACD','#D7B48A'];
       for(let i=0;i<260;i++){
-        const x=W*(.35+R()*.7), base=H*(.05+R()*1.0);
-        // mound towards bottom-right
+        const x=W*(.35+R()*.7), y=H*(.05+R()*1.0);
         const mound=H-(H*.95)*Math.max(0,1-Math.pow((x-W*.82)/(W*.5),2));
-        if(base<mound) continue;
+        if(y<mound) continue;
         const rx=4+R()*13, ry=rx*(.6+R()*.3);
-        g.fillStyle=pal[(R()*pal.length)|0]; g.beginPath(); g.ellipse(x,base,rx,ry,R()*Math.PI,0,Math.PI*2); g.fill();
+        g.fillStyle=pal[(R()*pal.length)|0]; g.beginPath(); g.ellipse(x,y,rx,ry,R()*Math.PI,0,Math.PI*2); g.fill();
         g.strokeStyle=dark?'rgba(0,0,0,.35)':'rgba(80,60,30,.18)'; g.lineWidth=1; g.stroke();
       }
     } else {
