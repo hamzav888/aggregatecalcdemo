@@ -7,6 +7,8 @@ A single-page calculator app with two tools:
 
 Length and width are entered in **feet** (default) or **meters**. Depth and thickness are always in **inches**. Press **Calculate** to show the results in a green box, with every equation written out step by step. Estimates can be copied as text or saved on the device.
 
+The privacy policy is in the app (link at the bottom of the home screen, or `index.html#privacy`) and as a standalone page, `privacy.html`, for app-store listings.
+
 ## Run it
 
 Open `index.html` in a browser. No build step or dependencies (fonts load from Google Fonts).
